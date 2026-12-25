@@ -113,7 +113,7 @@ const SUPABASE_CLAVE='sb_publishable_8WhLxGjpIAjH4j0uo7eEXg_qOcibNWi';
 const $=i=>document.getElementById(i),DS={es:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']},LS={es:'DLMXJVS',en:'SMTWTFS'};
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e},pl=(n,a,b)=>n+' '+(n===1?a:b);
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const llave=()=>{const h=(location.hash.match(/k=([0-9a-f]{32})/)||[])[1];if(h)ls.set('porra-llave',h);return h||ls.get('porra-llave')};
+const llave=()=>{const h=(location.hash.match(/^#(?:k=)?([a-z0-9-]{8,40})$/)||[])[1];if(h)ls.set('porra-llave',h);return h||ls.get('porra-llave')};
 let k=llave(),S=null,busy=false,seq=0;
 let u={view:'play',day:null,r:0,vote:{},bets:{},beton:false,tab:0,editing:null,draft:{},nq:null};
 const keep=()=>ls.set('porra-u-'+k,JSON.stringify({vote:u.vote,bets:u.bets,beton:u.beton,draft:u.draft}));
