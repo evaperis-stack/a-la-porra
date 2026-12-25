@@ -10,6 +10,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="A la porra">
+<script>
+// La ficha de instalación solo se añade fuera de iPhone y iPad: allí el icono tiene que guardar el enlace personal completo
+if(!/iPad|iPhone|iPod/.test(navigator.userAgent)&&!(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)){const m=document.createElement('link');m.rel='manifest';m.href='manifest.json';document.head.append(m)}
+</script>
 <link rel="apple-touch-icon" href="icono.png"><link rel="icon" href="icono.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">

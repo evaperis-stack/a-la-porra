@@ -1,0 +1,12 @@
+{
+  "id": "/a-la-porra/",
+  "name": "¡A la porra!",
+  "short_name": "A la porra",
+  "description": "Una pregunta tonta al día. El domingo se destapa todo.",
+  "start_url": "/a-la-porra/",
+  "scope": "/a-la-porra/",
+  "display": "standalone",
+  "background_color": "#e4dfd7",
+  "theme_color": "#e4dfd7",
+  "icons": [{ "src": "icono.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}
