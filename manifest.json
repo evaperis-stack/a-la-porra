@@ -6,7 +6,20 @@
   "start_url": "/a-la-porra/",
   "scope": "/a-la-porra/",
   "display": "standalone",
-  "background_color": "#e4dfd7",
-  "theme_color": "#e4dfd7",
-  "icons": [{ "src": "icono.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+  "background_color": "#ffc23d",
+  "theme_color": "#ffc23d",
+  "icons": [
+    {
+      "src": "icono-amarillo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icono-amarillo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }
