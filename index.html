@@ -173,6 +173,7 @@ async function refresh(quiet){
 async function send(f,a,err,btn){if(busy)return false;busy=true;seq++;btn.classList.add('busy');err.textContent='';try{return take(await rpc(f,a))}catch(e){err.textContent=e.message;return false}finally{busy=false;btn.classList.remove('busy')}}
 const V=()=>S.votacion,left=()=>V()&&!V().cerrada?V().items.filter(i=>!i.votado&&i.cartas.some(c=>!c.mia)).length:0;
 function draw(){
+ if(!S.dias.length){const d=DS[lang][wd(S.inicio)];return msg(X(`¡Empezamos el ${d.toLowerCase()}!`,`We start on ${d}!`),X(`Juegas como ${S.yo}. Ese día saldrá la primera pregunta. Vuelve a entrar con este mismo enlace.`,`You’re playing as ${S.yo}. The first question comes out that day. Come back with this same link.`),false)}
  $('msg').hidden=true;if(u.view!=='play'&&!V())u.view='play';
  for(const x of['play','reveal','rank'])$(x).hidden=u.view!==x;document.querySelector('header').classList.toggle('mini',u.view!=='play');
  if(u.view==='play')drawPlay();if(u.view==='reveal')drawVote();if(u.view==='rank')drawRank();keep()}
