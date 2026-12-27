@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>¡A la porra!</title>
-<meta name="description" content="Una pregunta tonta al día. El sábado se destapa todo.">
+<meta name="description" content="Una pregunta tonta al día. Cada mañana se destapan las de ayer.">
 <meta property="og:title" content="¡A la porra!">
 <meta property="og:description" content="Una pregunta tonta al día · One daft question a day">
 <meta property="og:type" content="website">
@@ -64,9 +64,6 @@ header{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px;paddi
 <g class="o" style="--x:60px;--y:-160px"><g transform="translate(264 26) rotate(-20)"><path d="M-10-19h20q4 0 4 4v30q0 4-4 4h-20q-4 0-4-4v-30q0-4 4-4z" fill="#35140c"/><path d="M-9-13H9v24H-9z" fill="#7be0a5" stroke="none"/><path d="M-4-6h8M-4 0h8M-4 6h4" stroke-width="2.5"/></g></g>
 </g></svg></header>
 <style>
-#days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:10px}
-#days button{border:0;border-radius:14px;background:transparent;padding:4px 0;font-size:18px;box-shadow:inset 0 0 0 2px var(--line)}
-#days button.done{background:var(--gold);color:#35140c;box-shadow:none}#days button[aria-pressed=true]{background:var(--deep);color:var(--ondeep);box-shadow:none}
 .card{background:var(--card);border-radius:26px;padding:16px 18px}.card h2{font-size:clamp(27px,7vw,38px);margin:2px 0 12px}
 textarea{display:block;width:100%;min-height:84px;border:3px solid var(--line);border-radius:18px;background:transparent;padding:14px;font-size:21px;resize:vertical;margin:6px 0 14px}
 .mine{font-size:24px;font-weight:800;overflow-wrap:anywhere;background:var(--gold);color:#35140c;border-radius:18px;padding:16px}
@@ -93,7 +90,7 @@ h2:focus,h2:focus-visible{outline:none}@media(max-height:480px){#show{gap:4px;pa
 <div id="show" role="dialog" aria-modal="true" aria-labelledby="st" hidden><h2 id="st"></h2><p id="sp"></p><div id="stage" aria-hidden="true"></div><button class="big" id="sgo"></button><button class="txt" id="sno"></button></div>
 <main><section id="msg" class="card"><h2 id="mt">Un momento…</h2><p id="mp">Buscando la pregunta de hoy.</p><button class="big" id="retry" hidden>Probar otra vez</button></section>
 <section id="play" hidden><p id="hi"></p><button class="big inst" id="pinst" hidden></button><button id="alert" hidden></button>
-<div id="days" role="group" aria-label="Días de la semana"></div>
+
 <div class="card"><p id="dayname"></p><h2 id="q"></h2><div id="qt"></div>
 <div id="form"><label for="a" id="la">Tu respuesta</label><textarea id="a" maxlength="240"></textarea><button class="big" id="send">¡A la porra!</button><p id="err" role="status"></p></div>
 <div id="sent" hidden><p class="mine" id="mine"></p><p id="note" style="margin-top:12px"></p><button class="txt" id="edit">Cambiar mi respuesta</button></div></div>
@@ -111,12 +108,12 @@ h2:focus,h2:focus-visible{outline:none}@media(max-height:480px){#show{gap:4px;pa
 </style>
 <section id="reveal" hidden><p id="rday"></p><h2 id="rq" tabindex="-1"></h2><div id="rqt"></div><p id="how"></p>
 <button id="beton" role="switch"><i></i><span>Jugar a la porra: apostar quién ha escrito cada una</span></button><div id="cards"></div>
-<p id="verr" role="status"></p><button class="big" id="vote">Votar y ver quién es</button>
+<p id="verr" role="status"></p><button class="big" id="hoy" hidden></button><button class="big" id="vote">Votar y ver quién es</button>
 <div class="nav"><button class="big" id="prev">Anterior</button><button class="big" id="next">Siguiente</button></div>
 <button class="txt" id="again">Ver el destape otra vez</button>
 <button class="txt" id="back">Volver a las preguntas</button></section>
 <style>
-#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 20px}#tabs button{border:0;border-radius:14px;background:none;box-shadow:inset 0 0 0 2px var(--line);padding:6px 4px}#tabs button[aria-pressed=true]{background:var(--deep);color:var(--ondeep);box-shadow:none}
+#ihi{font-size:20px}#it2{white-space:pre-line}#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 20px}#tabs button{border:0;border-radius:14px;background:none;box-shadow:inset 0 0 0 2px var(--line);padding:6px 4px}#tabs button[aria-pressed=true]{background:var(--deep);color:var(--ondeep);box-shadow:none}
 #pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;margin-bottom:18px}#pod div{text-align:center;font-size:20px;font-weight:800;line-height:1.25}#pod svg{display:block;width:58px;margin:0 auto 4px}#pod p{margin-top:8px;border-radius:16px 16px 0 0;background:var(--deep);color:var(--ondeep);display:grid;place-content:center;font:400 34px/1 "Lilita One",Nunito,sans-serif}#pod p span{font:700 15px Nunito,sans-serif;margin-top:4px}#pod .p1 p{background:var(--gold);color:#35140c}
 #crown,#prizes{margin-top:18px}#crown h3,#prizes h3{font-size:25px;margin-bottom:8px}#crown textarea{min-height:84px}#prizes dl{margin:0}#prizes dt{font-size:16px}#prizes dd{margin:0 0 14px;font-size:21px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
 </style>
@@ -143,9 +140,9 @@ const keep=()=>ls.set('porra-u-'+k,JSON.stringify({vote:u.vote,bets:u.bets,beton
 const load=()=>{try{Object.assign(u,JSON.parse(ls.get('porra-u-'+k))||{})}catch(e){}};load();
 let lang=ls.get('porra-lang')||(/^en/i.test(navigator.language)?'en':'es');
 const X=(a,b)=>lang==='en'?b:a;
-const FIJOS={la:['Tu respuesta','Your answer'],send:['¡A la porra!','To heck with it!'],edit:['Cambiar mi respuesta','Change my answer'],falt:['Faltan','Still to answer'],vote:['Votar y ver quién es','Vote and see who wrote it'],prev:['Anterior','Back'],back:['Volver a las preguntas','Back to the questions'],rkt:['El podio','The podium'],lnq:['Tu pregunta para los próximos días','Your question for the coming days'],nsend:['Guardar mi pregunta','Save my question'],ptit:['Premios tontos','Silly awards'],rback:['Las respuestas','The answers'],home:['Las preguntas','The questions'],help:['¿Cómo se juega?','How to play'],again:['Ver el destape otra vez','Watch the reveal again'],st:['¡Se destapa la semana!','The answers are in!'],sgo:['¡A la porra!','To heck with it!'],sno:['Saltar y votar','Skip and vote'],retry:['Probar otra vez','Try again']};
+const FIJOS={la:['Tu respuesta','Your answer'],send:['¡A la porra!','To heck with it!'],edit:['Cambiar mi respuesta','Change my answer'],falt:['Faltan','Still to answer'],vote:['Votar y ver quién es','Vote and see who wrote it'],prev:['Anterior','Back'],back:['Volver a la pregunta de hoy','Back to today’s question'],rkt:['El podio','The podium'],lnq:['Tu pregunta para los próximos días','Your question for the coming days'],nsend:['Guardar mi pregunta','Save my question'],ptit:['Premios tontos','Silly awards'],rback:['Las respuestas','The answers'],home:['La pregunta de hoy','Today’s question'],help:['¿Cómo se juega?','How to play'],again:['Ver el destape otra vez','Watch the reveal again'],hoy:['Contestar la de hoy','Answer today’s question'],st:['¡Se destapa lo de ayer!','Yesterday’s answers are in!'],sgo:['¡A la porra!','To heck with it!'],sno:['Saltar y votar','Skip and vote'],retry:['Probar otra vez','Try again']};
 const ERR={'Esa pregunta ya está cerrada.':'That question is closed.','Escribe una respuesta de hasta 240 letras.':'Write an answer of up to 240 characters.','La votación ya está cerrada.':'Voting is closed.','Elige una respuesta.':'Choose an answer.','Esa respuesta no se puede votar.':'You can’t vote for that answer.','La corona no es tuya esta semana.':'The crown isn’t yours this week.','Escribe una pregunta de entre 5 y 140 letras.':'Write a question of 5 to 140 characters.','Tu pregunta ya ha salido.':'Your question has already been used.'};
-function fijos(){document.documentElement.lang=lang;for(const i in FIJOS)$(i).textContent=X(...FIJOS[i]);$('beton').lastElementChild.textContent=X('Jugar a la porra: apostar quién ha escrito cada una','Side bet: guess who wrote each one');$('tabs').setAttribute('aria-label',X('Qué ranking ver','Which ranking to see'));$('days').setAttribute('aria-label',X('Días de la semana','Days of the week'))}
+function fijos(){document.documentElement.lang=lang;for(const i in FIJOS)$(i).textContent=X(...FIJOS[i]);$('beton').lastElementChild.textContent=X('Jugar a la porra: apostar quién ha escrito cada una','Side bet: guess who wrote each one');$('tabs').setAttribute('aria-label',X('Qué ranking ver','Which ranking to see'));}
 fijos();
 // Traducción con MyMemory (gratis, sin cuenta). Se envía solo el texto, sin nombres.
 const TR=new Map(),plain=s=>new DOMParser().parseFromString(s,'text/html').body.textContent.trim();
@@ -186,7 +183,9 @@ async function refresh(quiet){
  if(!k)return msg(X('Entra con tu enlace','Open your own link'),X('Abre el enlace que te mandaron por WhatsApp. Cada uno tiene el suyo.','Use the link you were sent on WhatsApp. Everyone has their own.'),false);
  const n=++seq;try{const j=await rpc('porra_ver');if(n!==seq||busy)return;const old=JSON.stringify(S);if(take(j)){if(!quiet||old!==JSON.stringify(j)){if(!showing)draw()}maybeIntro();maybeShow();guardaTraducciones()}}catch(e){if(!S)msg(X('No hemos podido entrar','We couldn’t get in'),e.message,true)}}
 async function send(f,a,err,btn){if(busy)return false;busy=true;seq++;btn.classList.add('busy');err.textContent='';try{return take(await rpc(f,a))}catch(e){err.textContent=e.message;return false}finally{busy=false;btn.classList.remove('busy')}}
-const V=()=>S.votacion,left=()=>V()&&!V().cerrada?V().items.filter(i=>!i.votado&&i.cartas.some(c=>!c.mia)).length:0;
+const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+X(' y ',' and ')+a.at(-1);
+const V=()=>S.votacion,ayer=()=>V()?.items.find(i=>i.abierta),left=()=>{const i=ayer();return i&&!i.votado&&i.cartas.some(c=>!c.mia)?1:0};
+const dq=d=>X(`La pregunta del ${DS.es[wd(d)].toLowerCase()}`,`${DS.en[wd(d)]}’s question`);
 function draw(){
  if(!S.dias.length){const d=DS[lang][wd(S.inicio)];return msg(X(`¡Empezamos el ${d.toLowerCase()}!`,`We start on ${d}!`),X(`Juegas como ${S.yo}. Ese día saldrá la primera pregunta. Vuelve a entrar con este mismo enlace.`,`You’re playing as ${S.yo}. The first question comes out that day. Come back with this same link.`),false)}
  $('msg').hidden=true;if(u.view!=='play'&&!V())u.view='play';
@@ -195,21 +194,20 @@ function draw(){
 function drawPlay(){
  const days=S.dias;if(!days.some(x=>x.dia===u.day))u.day=days.at(-1).dia;const q=days.find(x=>x.dia===u.day),d=u.day;
  $('hi').textContent=X(`Juegas como ${S.yo}`,`Playing as ${S.yo}. “A la porra” is Spanish for “to heck with it”.`);
- const v=V(),n=left();$('alert').hidden=!v;if(v)$('alert').textContent=v.cerrada?X('Ver el podio de la semana','See this week’s podium'):n?X(`¡Destapado! Te ${n===1?'queda':'quedan'} ${pl(n,'pregunta','preguntas')} por votar. Hasta el domingo a las 9:00.`,`The answers are out! ${pl(n,'question','questions')} left to vote on, until Sunday 8:00 am UK time.`):X('Ver el podio, provisional hasta el domingo a las 9:00','See the podium, provisional until Sunday 8:00 am UK time');
- $('days').replaceChildren(...[6,0,1,2,3,4,5].map(i=>{const l=LS[lang][i];const x=days.find(y=>wd(y.dia)===i),b=el('button',l,x&&x.mia?'done':'');b.setAttribute('aria-label',DS[lang][i]+(x&&x.mia?X(', contestada',', answered'):''));b.disabled=!x;b.setAttribute('aria-pressed',!!x&&x.dia===d);b.onclick=()=>{u.day=x.dia;u.editing=null;$('err').textContent='';draw()};return b}));
- $('dayname').textContent=DS[lang][wd(d)]+(d===S.hoy?X(', la pregunta de hoy',', today’s question'):'');$('q').textContent=q.pregunta;$('qt').replaceChildren(...trad(q.pregunta,q.pidioma,'qtr'));
+ const v=V();$('alert').hidden=!v;if(v)$('alert').textContent=left()?X('¡Se han destapado las de ayer! Toca para votar.','Yesterday’s answers are out! Tap to vote.'):X('Ver las respuestas y el podio','See the answers and the podium');
+ $('dayname').textContent=dq(d);$('q').textContent=q.pregunta;$('qt').replaceChildren(...trad(q.pregunta,q.pidioma,'qtr'));
  const ed=q.abierta&&(!q.mia||u.editing===d);$('form').hidden=!ed;$('sent').hidden=ed;$('edit').hidden=!q.abierta;
- $('mine').textContent=q.mia||X('Ese día no contestaste.','You didn’t answer that day.');$('note').textContent=q.abierta?X('Guardada. Nadie la ve hasta el sábado a las 9:00.','Saved. Nobody sees it until Saturday 8:00 am UK time.'):X('Ya se ha destapado, no se puede cambiar.','The answers are out, so it can’t be changed.');
+ $('mine').textContent=q.mia||X('Ese día no contestaste.','You didn’t answer that day.');$('note').textContent=q.abierta?X('Guardada. Nadie la ve hasta las 9:00 de la mañana.','Saved. Nobody sees it until 8:00 am UK time.'):X('Ya se ha destapado, no se puede cambiar.','The answers are out, so it can’t be changed.');
  const val=u.draft[d]??q.mia??'';if($('a').value!==val||document.activeElement!==$('a'))$('a').value=val;
  const si=S.nombres.filter(x=>q.hechos.includes(x)),no=S.nombres.filter(x=>!q.hechos.includes(x));
  $('count').textContent=no.length?(si.length?X(`Han contestado ${si.length} de ${S.nombres.length}`,`${si.length} of ${S.nombres.length} have answered`):X('Aún no ha contestado nadie','Nobody has answered yet')):X('Han contestado todos','Everyone has answered');
  $('yes').replaceChildren(...si.map(x=>el('li',x)));$('no').replaceChildren(...no.map(x=>el('li',x)));$('left').hidden=!no.length;
- $('when').textContent=X('Las respuestas se destapan el sábado a las 9:00. Si te saltas un día, puedes contestarlo hasta entonces.','Answers are revealed on Saturday at 8:00 am UK time. If you miss a day, you can still answer it until then.')}
+ $('when').textContent=X('Puedes contestar o cambiar tu respuesta hasta las 9:00 de la mañana. Entonces se destapan todas y sale otra pregunta.','You can answer or change your answer until 8:00 am UK time. Then they’re all revealed and a new question comes out.')}
 let fxT=0;const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,dealt=new Set();
 function drawVote(){
  const v=V();u.r=Math.min(u.r,v.items.length-1);const r=u.r,it=v.items[r],sh=it.visto,o=[...it.cartas],mx=Math.max(1,...o.map(c=>c.votos||0)),can=o.some(c=>!c.mia);
- $('rday').textContent=`${DS[lang][wd(it.dia)]}, ${r+1} ${X('de','of')} ${v.items.length}`;$('rq').textContent=it.pregunta;$('rqt').replaceChildren(...trad(it.pregunta,it.pidioma));
- $('how').textContent=sh?(v.cerrada?X('Votación cerrada.','Voting is closed.'):X('Un voto, un punto. Aún puede votar gente hasta el domingo a las 9:00.','One vote, one point. Voting is open until Sunday 8:00 am UK time.')):can?X('Toca la que más gracia te haga.','Tap the one that makes you laugh most.'):X('Ese día solo contestaste tú.','You were the only one who answered that day.');
+ $('rday').textContent=dq(it.dia);$('rq').textContent=it.pregunta;$('rqt').replaceChildren(...trad(it.pregunta,it.pidioma));
+ $('how').textContent=sh?(!it.abierta?X('Votación cerrada.','Voting is closed.'):X('Un voto, un punto. Se puede votar hasta las 9:00 de la mañana.','One vote, one point. Voting is open until 8:00 am UK time.')):can?X('Toca la que más gracia te haga.','Tap the one that makes you laugh most.'):X('Ese día solo contestaste tú.','You were the only one who answered that day.');
  $('beton').hidden=sh||!can;$('beton').setAttribute('aria-checked',u.beton);$('vote').hidden=sh||!can;
  if(sh)o.sort((a,b)=>b.votos-a.votos);const pick=u.vote[it.dia];
  $('cards').replaceChildren(...o.map(c=>{
@@ -218,34 +216,34 @@ function drawVote(){
   b.onclick=()=>{u.vote[it.dia]=c.id;$('verr').textContent='';draw();$('cards').querySelector('.sel button').focus()};e.append(b);
   if(u.beton&&!c.mia){const l=el('label',X('Es de','Written by')),s=el('select');s.id='bet'+c.id;s.append(new Option(X('No apuesto','No guess'),''),...S.nombres.filter(n=>n!==S.yo).map(n=>new Option(n,n)));s.value=u.bets[c.id]||'';s.onchange=()=>{if(s.value)u.bets[c.id]=s.value;else delete u.bets[c.id];keep()};l.append(s);e.append(l)}
   return e}));
- $('cards').className=u.fx||'';[...$('cards').children].forEach((e,i,a)=>{e.style.setProperty('--i',u.fx==='pop'?a.length-1-i:i);e.style.setProperty('--g',(i%2?6:-6)+'deg')});$('how').classList.toggle('drum',u.fx==='pop');if(u.fx==='pop'){$('how').textContent=X('Redoble de tambores…','Drum roll…');const n=o.length;clearTimeout(fxT);fxT=setTimeout(()=>{if(S&&u.view==='reveal'&&u.r===r)draw()},calm()?0:1100+n*150)}u.fx='';$('again').hidden=v.cerrada;$('prev').disabled=r===0;$('next').textContent=r===v.items.length-1?X('Ver el podio','See the podium'):X('Siguiente','Next')}
+ $('cards').className=u.fx||'';[...$('cards').children].forEach((e,i,a)=>{e.style.setProperty('--i',u.fx==='pop'?a.length-1-i:i);e.style.setProperty('--g',(i%2?6:-6)+'deg')});$('how').classList.toggle('drum',u.fx==='pop');if(u.fx==='pop'){$('how').textContent=X('Redoble de tambores…','Drum roll…');const n=o.length;clearTimeout(fxT);fxT=setTimeout(()=>{if(S&&u.view==='reveal'&&u.r===r)draw()},calm()?0:1100+n*150)}u.fx='';$('again').hidden=!it.abierta;$('hoy').hidden=!sh||!it.abierta||!!S.dias.at(-1)?.mia;$('prev').disabled=r===0;$('next').textContent=r===v.items.length-1?X('Ver el podio','See the podium'):X('Siguiente','Next')}
 const CROWN='<svg viewBox="0 0 60 40" aria-hidden="true"><path d="M5 34L2 9l15 11L30 3l13 17L58 9l-3 25z" fill="#ffc23d" stroke="#35140c" stroke-width="3.5" stroke-linejoin="round"/><circle cx="30" cy="25" r="4" fill="#e5332a"/></svg>';
 function drawRank(){
- const v=V(),P=[v.podio,v.anio,v.porra][u.tab],T=P.podio,n=left(),un=u.tab===2?X(['acierto','aciertos'],['right guess','right guesses']):X(['punto','puntos'],['point','points']);
- $('left7').textContent=v.cerrada?X('Semana cerrada.','This week is closed.'):n?X(`Te ${n===1?'queda':'quedan'} ${pl(n,'pregunta','preguntas')} por votar. Solo cuentan las que ya has votado.`,`${pl(n,'question','questions')} left to vote on. Only the ones you’ve voted on count here.`):X('Provisional: se puede votar hasta el domingo a las 9:00.','Provisional: voting is open until Sunday 8:00 am UK time.');
- $('tabs').replaceChildren(...X(['Semana','Año','La porra'],['Week','Year','Side bets']).map((x,i)=>{const b=el('button',x);b.setAttribute('aria-pressed',i===u.tab);b.onclick=()=>{u.tab=i;draw();$('tabs').children[i].focus()};return b}));
+ const v=V(),C=v.corona,P=[v.podio,C||{podio:[],yo:0},v.anio,v.porra][u.tab],T=P.podio,un=u.tab===3?X(['acierto','aciertos'],['right guess','right guesses']):X(['punto','puntos'],['point','points']);
+ $('left7').textContent=[left()?X('Te falta votar lo de ayer. Hasta entonces no cuenta aquí.','You haven’t voted on yesterday’s yet, so it doesn’t count here.'):X('Los puntos de esta semana. La corona sale los domingos a las 9:00.','This week’s points. The crown is awarded on Sundays at 8:00 am UK time.'),C?X('La última corona entregada.','The latest crown.'):X('La primera corona saldrá un domingo a las 9:00.','The first crown will be awarded on a Sunday at 8:00 am UK time.'),X('Todos los puntos del año.','All the points this year.'),X('Quién adivina más veces de quién es cada respuesta.','Who guesses best who wrote each answer.')][u.tab];
+ $('tabs').replaceChildren(...X(['Semana','Corona','Año','Porra'],['Week','Crown','Year','Bets']).map((x,i)=>{const b=el('button',x);b.setAttribute('aria-pressed',i===u.tab);b.onclick=()=>{u.tab=i;draw();$('tabs').children[i].focus()};return b}));
  $('pod').replaceChildren(...[1,0,2].map(i=>{const c=el('div','','p'+(i+1)),x=T[i];if(!x)return c;if(!i)c.innerHTML=CROWN;x.quien.forEach(m=>{const e=el('span',m);e.style.display='block';c.append(e)});const b=el('p',String(i+1));b.style.height=[150,112,84][i]+'px';b.append(el('span',pl(x.n,...un)));c.append(b);return c}));
- $('me').textContent=T.length?X(`Tú llevas ${pl(P.yo,...un)}. Esto solo lo ves tú.`,`You have ${pl(P.yo,...un)}. Only you can see this.`):u.tab===2?X('Todavía nadie ha acertado ninguna apuesta.','Nobody has guessed right yet.'):v.cerrada?X('Esta semana no ha votado nadie.','Nobody voted this week.'):X('Vota alguna pregunta y aparecerá el podio.','Vote on a question and the podium will appear.');
- const w=v.podio.podio[0]?.quien||[],end=v.cerrada&&u.tab===0;$('crown').hidden=!end||!w.length;$('prizes').hidden=!end||!v.premios;
- if(end&&w.length){$('cwho').textContent=X('La corona es de ','The crown goes to ')+w.join(X(' y ',' and '));$('ctxt').textContent=v.gano?(v.mipregunta?X('Tu pregunta está guardada. Saldrá uno de los próximos días.','Your question is saved. It will come up in the next few days.'):X('Te toca elegir una pregunta. Saldrá uno de los próximos días.','You get to choose a question. It will come up in the next few days.')):w.length>1?X('Cada uno elige una pregunta de los próximos días.','Each of them chooses a question for the next few days.'):X('Le toca elegir una pregunta de los próximos días.','They get to choose a question for the next few days.');$('cform').hidden=!v.gano;if(document.activeElement!==$('nq'))$('nq').value=u.nq??v.mipregunta??''}
- if(end&&v.premios){const p=v.premios,q=x=>`${x.nombre}: «${x.texto}»`;$('pz').replaceChildren(...[p.votada&&[X('La más votada','Most voted'),q(p.votada),p.votada],p.corta&&[X('El telegrama, la respuesta más corta','The telegram: shortest answer'),q(p.corta),p.corta],p.tarde&&[X('A última hora, quien más apura','Last-minute award'),p.tarde.nombre]].filter(Boolean).flatMap(([a,b,c])=>{const d=el('dd',b);if(c)d.append(...original(c));return[el('dt',a),d]}))}}
-const top=i=>{draw();scrollTo(0,0);$(i).focus({preventScroll:true})},go=n=>{u.r=n;$('verr').textContent='';const it=V().items[n];if(!it.visto&&!u.fx&&!dealt.has(it.dia)){dealt.add(it.dia);u.fx='deal'}top('rq')},rank=()=>{u.view='rank';u.tab=0;top('rkt')},play=()=>{u.view='play';draw();scrollTo(0,0)};
+ $('me').textContent=T.length?X(`Tú llevas ${pl(P.yo,...un)}. Esto solo lo ves tú.`,`You have ${pl(P.yo,...un)}. Only you can see this.`):u.tab===3?X('Todavía nadie ha acertado ninguna apuesta.','Nobody has guessed right yet.'):u.tab===1?'':X('Vota y aparecerá el podio.','Vote and the podium will appear.');
+ const w=C?.podio[0]?.quien||[],end=!!C&&u.tab===1;$('crown').hidden=!end||!w.length;$('prizes').hidden=!end||!C.premios;
+ if(end&&w.length){$('cwho').textContent=X('La corona es de ','The crown goes to ')+lista(w);$('ctxt').textContent=C.gano?(C.mipregunta?X('Tu pregunta está guardada. Saldrá uno de los próximos días.','Your question is saved. It will come up in the next few days.'):X('Te toca elegir una pregunta. Saldrá uno de los próximos días.','You get to choose a question. It will come up in the next few days.')):w.length>1?X('Cada uno elige una pregunta de los próximos días.','Each of them chooses a question for the next few days.'):X('Le toca elegir una pregunta de los próximos días.','They get to choose a question for the next few days.');$('cform').hidden=!C.gano;if(document.activeElement!==$('nq'))$('nq').value=u.nq??C.mipregunta??''}
+ if(end&&C.premios){const p=C.premios,q=x=>`${x.nombre}: «${x.texto}»`;$('pz').replaceChildren(...[p.votada&&[X('La más votada','Most voted'),q(p.votada),p.votada],p.corta&&[X('El telegrama, la respuesta más corta','The telegram: shortest answer'),q(p.corta),p.corta],p.tarde&&[X('A última hora, quien más apura','Last-minute award'),p.tarde.nombre]].filter(Boolean).flatMap(([a,b,c])=>{const d=el('dd',b);if(c)d.append(...original(c));return[el('dt',a),d]}))}}
+const top=i=>{draw();scrollTo(0,0);$(i).focus({preventScroll:true})},go=n=>{u.r=n;$('verr').textContent='';const it=V().items[n];if(!it.visto&&!u.fx&&!dealt.has(it.dia)){dealt.add(it.dia);u.fx='deal'}top('rq')},rank=()=>{u.view='rank';u.tab=wd(S.hoy)===0&&V().corona?1:0;top('rkt')},play=()=>{u.view='play';draw();scrollTo(0,0)};
 $('a').oninput=e=>{u.draft[u.day]=e.target.value;keep()};
 $('send').onclick=async()=>{const x=$('a').value.trim(),d=u.day;if(!x){$('err').textContent=X('Escribe algo, lo primero que se te ocurra.','Write something, the first thing that comes to mind.');$('a').focus();return}
  if(await send('porra_responder',{d,texto:x},$('err'),$('send'))){delete u.draft[d];u.editing=null;draw();guardaTraducciones();const h=document.querySelector('header');h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});h.classList.remove('kick');void h.offsetWidth;h.classList.add('kick');setTimeout(()=>h.classList.remove('kick'),1400)}};
 $('edit').onclick=()=>{u.editing=u.day;draw();$('a').focus()};
-// El destape: pantalla completa la primera vez que se entra tras el sábado a las 9:00
-const visto=()=>'porra-destape-'+k+'-'+V().semana,firstLeft=()=>Math.max(0,V().items.findIndex(i=>!i.votado&&i.cartas.some(c=>!c.mia)));
+// El destape: pantalla completa la primera vez que se entra cada mañana, a partir de las 9:00
+const visto=()=>'porra-destape-'+k+'-'+ayer().dia,firstLeft=()=>{const n=V().items.findIndex(i=>i.abierta);return n<0?V().items.length-1:n};
 const SOBRE='<svg class="s" viewBox="0 0 60 42"><path d="M3 5h54v33H3z" fill="#fffdf9" stroke="#35140c" stroke-width="3.5" stroke-linejoin="round"/><path d="M3 37l21-17M57 37L36 20" stroke="#35140c" stroke-width="2.5"/><path d="M3 5l27 20L57 5z" fill="#e4dfd7" stroke="#35140c" stroke-width="3.5" stroke-linejoin="round"/><circle cx="30" cy="23" r="6" fill="#e5332a" stroke="#35140c" stroke-width="2.5"/></svg>';
 let showing=false;
 function openShow(){
- const n=V().items.reduce((a,i)=>a+i.cartas.length,0),m=Math.min(26,Math.max(12,n));showing=true;fijos();
+ const n=ayer().cartas.length,m=Math.min(26,Math.max(12,n));showing=true;fijos();
  $('sp').textContent=X(`${pl(n,'respuesta','respuestas')} en sobre cerrado. ¿De quién será cada una?`,`${pl(n,'answer','answers')} in sealed envelopes. Who wrote what?`);
  const w=document.querySelector('header svg').cloneNode(true);w.setAttribute('class','w');w.removeAttribute('role');w.querySelector('#her').removeAttribute('id');
  $('stage').innerHTML=SOBRE.repeat(m);$('stage').prepend(w);
  [...$('stage').querySelectorAll('.s')].forEach((e,i)=>{const f=Math.floor(i/6),c=i%6;e.style.left=(c*16.2+(f%2?5:0)-1)+'%';e.style.bottom=(f*8.5-2)+'%';e.style.zIndex=9-f;e.style.transform=`rotate(${(i*47%31)-15}deg)`});
  $('show').className='';$('show').hidden=false;document.body.style.overflow='hidden';$('sgo').focus({preventScroll:true})}
-function endShow(){if(!showing)return;showing=false;ls.set(visto(),'1');dealt.clear();u.view='reveal';go(firstLeft());$('show').classList.add('bye');setTimeout(()=>{if(!showing){$('show').hidden=true;$('stage').replaceChildren()}},360);document.body.style.overflow=''}
+function endShow(){if(!showing)return;showing=false;if(ayer()){ls.set(visto(),'1');cartas.add(visto())}dealt.clear();u.view='reveal';go(firstLeft());$('show').classList.add('bye');setTimeout(()=>{if(!showing){$('show').hidden=true;$('stage').replaceChildren()}},360);document.body.style.overflow=''}
 $('sno').onclick=endShow;$('show').onkeydown=e=>{if(e.key==='Escape')endShow();if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('sgo')?$('sno'):$('sgo')).focus()}};
 $('sgo').onclick=()=>{if(!showing||$('show').classList.contains('go'))return;if(calm())return endShow();$('show').classList.add('go');
  const w=$('stage').firstChild;w.classList.add('kick');w.animate([{transform:'none'},{transform:'translateY(5%) scaleY(.93)',offset:.18},{transform:'translateY(-16%)',offset:.5},{transform:'none'}],{duration:650,easing:'ease-out'});
@@ -255,35 +253,46 @@ $('sgo').onclick=()=>{if(!showing||$('show').classList.contains('go'))return;if(
 const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent),MOVIL=IOS||/Android/.test(navigator.userAgent),APP=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const TEL='<svg viewBox="0 0 120 120"><path d="M36 6h48q8 0 8 8v92q0 8-8 8H36q-8 0-8-8V14q0-8 8-8z" fill="#35140c"/><path d="M36 18h48v80H36z" fill="#e4dfd7"/><path d="M44 28h14v14H44zM66 28h14v14H66zM44 50h14v14H44z" fill="#b9aea0"/><path d="M63 47h20v20H63z" fill="#e5332a" stroke="#35140c" stroke-width="3" stroke-linejoin="round"/><path d="M68 57l4 4 7-8" fill="none" stroke="#fffdf9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const pasos=()=>[
- ['',X('Cada día, una pregunta tonta','One daft question a day'),X('Contesta lo primero que se te ocurra. No hay respuestas malas.','Write the first thing that comes to mind, in English. We’ll translate it for the others. There are no wrong answers.')],
- [SOBRE.replace('class="s" ',''),X('Chsss, es secreto','Shh, it’s a secret'),X('Nadie ve lo que has puesto hasta el sábado a las 9:00.','Nobody sees what you wrote until Saturday at 8:00 am UK time.')],
- [CROWN.replace('#ffc23d','#fffdf9'),X('El sábado, a votar','On Saturday, we vote'),X('Las respuestas salen sin nombre. Vota la que más gracia te haga. El domingo, ¡corona para quien gane!','The answers appear without names. Vote for the funniest one. On Sunday, the winner gets the crown!')],
+ ['',X('Cada día, una pregunta tonta','One daft question a day'),X('Sale a las 9:00. Contesta lo primero que se te ocurra: no hay respuestas malas.','It comes out at 8:00 am UK time. Write the first thing that comes to mind, in English. We’ll translate it for the others. There are no wrong answers.')],
+ [SOBRE.replace('class="s" ',''),X('Chsss, es secreto','Shh, it’s a secret'),X('Nadie ve lo que has puesto hasta las 9:00 de la mañana siguiente.','Nobody sees what you wrote until 8:00 am UK time the next morning.')],
+ [CROWN.replace('#ffc23d','#fffdf9'),X('Cada mañana, a votar','Every morning, we vote'),X('Salen las respuestas de ayer, sin nombre. Vota la que más gracia te haga. Los domingos, ¡corona para quien más votos tenga!','Yesterday’s answers appear without names. Vote for the funniest one. On Sundays, whoever has the most votes gets the crown!')],
  ...(MOVIL&&!APP?[[TEL,X('Tenlo siempre a mano','Keep it handy'),IOS?X('En Safari, pulsa Compartir (a veces está en los tres puntos) y luego «Añadir a pantalla de inicio». Se quedará como una app.','In Safari, tap Share (it may be under the three dots), then “Add to Home Screen”. It’ll work like an app.'):INST?X('Pulsa el botón rojo y di que sí. Se quedará como una app.','Tap the red button and say yes. It’ll work like an app.'):X('En Chrome, pulsa los tres puntos, luego «Instalar y crear acceso directo» o «Añadir a pantalla de inicio», y después «Instalar».','In Chrome, tap the three dots, then “Install and create shortcut” or “Add to Home screen”, and then “Install”.')]]:[])];
 let paso=-1,INST=null;
 // Android avisa cuando el juego se puede instalar: entonces sale un botón que lo hace en un toque
-const botones=()=>{$('pinst').hidden=!INST||APP;$('iinst').hidden=!INST||APP||paso<0||paso!==pasos().length-1;for(const i of['pinst','iinst'])$(i).textContent=X('Instalar en el móvil','Install on my phone')};
+const botones=()=>{$('pinst').hidden=!INST||APP;$('iinst').hidden=!INST||APP||!!carta||paso<0||paso!==pasos().length-1;for(const i of['pinst','iinst'])$(i).textContent=X('Instalar en el móvil','Install on my phone')};
 addEventListener('beforeinstallprompt',e=>{if(!MOVIL)return;e.preventDefault();INST=e;if(paso>=0&&S)drawIntro();botones()});
 addEventListener('appinstalled',()=>{INST=null;botones()});
 $('iinst').onclick=$('pinst').onclick=async()=>{const e=INST;if(!e)return;INST=null;botones();try{await e.prompt();await e.userChoice}catch(x){}if(paso>=0)endIntro()};
-function drawIntro(){const P=pasos(),[pic,a,b]=P[paso],fin=paso===P.length-1;$('ihi').textContent=paso?'':ls.get('porra-intro-'+k)&&!ls.get('porra-intro2-'+k)?X(`¡Hola, ${S.yo}! Han cambiado los días de votar.`,`Hi, ${S.yo}! The voting days have changed.`):X(`¡Hola, ${S.yo}!`,`Hi, ${S.yo}!`);$('ihi').hidden=!!paso;
+function drawIntro(){const P=pasos(),[pic,a,b]=P[paso],fin=paso===P.length-1;$('ihi').textContent=paso?'':(ls.get('porra-intro-'+k)||ls.get('porra-intro2-'+k))&&!ls.get('porra-intro3-'+k)?X(`¡Hola, ${S.yo}! Ahora se vota cada día.`,`Hi, ${S.yo}! We now vote every day.`):X(`¡Hola, ${S.yo}!`,`Hi, ${S.yo}!`);$('ihi').hidden=!!paso;
  if(pic)$('ipic').innerHTML=pic;else{const w=document.querySelector('header svg').cloneNode(true);w.removeAttribute('role');w.querySelector('#her').removeAttribute('id');$('ipic').replaceChildren(w)}
  $('it1').textContent=a;$('it2').textContent=b;$('dots').replaceChildren(...P.map((_,i)=>el('i','',i===paso?'on':'')));$('inext').textContent=fin?X('¡Entendido!','Got it!'):X('Siguiente','Next');$('iskip').textContent=X('Saltar','Skip');$('iskip').style.visibility=fin?'hidden':'';botones();$('intro').scrollTop=0;$('it1').focus({preventScroll:true})}
 function openIntro(){paso=0;$('intro').hidden=false;document.body.style.overflow='hidden';drawIntro()}
-function endIntro(){if(paso<0)return;paso=-1;ls.set('porra-intro2-'+k,'1');$('intro').hidden=true;document.body.style.overflow='';scrollTo(0,0);maybeShow()}
-const maybeIntro=()=>{if(S&&paso<0&&!showing&&!ls.get('porra-intro2-'+k)&&!introVista.has(k)){introVista.add(k);openIntro()}},introVista=new Set();
-$('inext').onclick=()=>{if(paso===pasos().length-1)endIntro();else{paso++;drawIntro()}};$('iskip').onclick=endIntro;$('help').onclick=openIntro;
+function endIntro(){if(carta)return endCarta();if(paso<0)return;paso=-1;ls.set('porra-intro3-'+k,'1');$('intro').hidden=true;document.body.style.overflow='';scrollTo(0,0);maybeShow()}
+const maybeIntro=()=>{if(S&&paso<0&&!showing&&!carta&&!ls.get('porra-intro3-'+k)&&!introVista.has(k)){introVista.add(k);openIntro()}},introVista=new Set();
+$('inext').onclick=()=>{if(carta)return endCarta();if(paso===pasos().length-1)endIntro();else{paso++;drawIntro()}};$('iskip').onclick=endIntro;$('help').onclick=openIntro;
 $('intro').onkeydown=e=>{if(e.key==='Escape')endIntro();if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('inext')&&$('iskip').style.visibility!=='hidden'?$('iskip'):$('inext')).focus()}};
-$('again').onclick=()=>{u.view='play';draw();openShow()};
-const maybeShow=()=>{if(S&&V()&&!showing&&paso<0&&!V().cerrada&&u.view==='play'&&left()&&!V().items.some(i=>i.votado)&&!ls.get(visto())&&document.activeElement!==$('a'))openShow()};
-$('alert').onclick=()=>{if(!left())return rank();u.view='reveal';go(V().items.findIndex(i=>!i.votado&&i.cartas.some(c=>!c.mia)))};
+$('again').onclick=()=>{if(!ayer())return;u.view='play';draw();openShow()};
+// Al entrar por la mañana: primero la corona (domingos), luego la risa del día anterior y después el destape
+let carta=null;
+const risa=()=>{const d=V()?.items.find(i=>i.dia===plus(S.hoy,-2)&&i.visto),m=d?Math.max(...d.cartas.map(c=>c.votos)):0;return m?{dia:d.dia,p:d.pregunta,n:m,c:d.cartas.filter(c=>c.votos===m)}:null};
+function maybeShow(){
+ if(!S||!V()||showing||carta||paso>=0||u.view!=='play'||(document.activeElement===$('a')&&$('a').value))return;
+ const C=V().corona,R=risa();
+ if(C?.podio.length&&!cartas.has('porra-corona-'+k+C.semana)&&!ls.get('porra-corona-'+k+C.semana)){const w=C.podio[0];return openCarta('porra-corona-'+k+C.semana,X('La corona de la semana es de…','This week’s crown goes to…'),lista(w.quien),X(`¡Con ${pl(w.n,'punto','puntos')}!`,`With ${pl(w.n,'point','points')}!`)+(C.gano?X('\nTe toca elegir una pregunta: está en el podio, en «Corona».','\nYou get to choose a question: see “Crown” on the podium.'):''))}
+ if(R&&!cartas.has('porra-risa-'+k+R.dia)&&!ls.get('porra-risa-'+k+R.dia))return openCarta('porra-risa-'+k+R.dia,X(`La risa del ${DS.es[wd(R.dia)].toLowerCase()}`,`${DS.en[wd(R.dia)]}’s funniest`),lista(R.c.map(c=>c.nombre)),R.p+'\n'+R.c.map(c=>`«${c.original?c.texto:legible(c)}»`).join('\n')+'\n'+pl(R.n,X('voto','vote'),X('votos','votes')));
+ if(left()&&!cartas.has(visto())&&!ls.get(visto()))openShow()}
+function openCarta(id,a,b,c){carta=id;$('intro').hidden=false;document.body.style.overflow='hidden';$('ihi').hidden=false;$('ihi').textContent=a;$('ipic').innerHTML=CROWN.replace('#ffc23d','#fffdf9');$('it1').textContent=b;$('it2').textContent=c;$('dots').replaceChildren();$('iinst').hidden=true;$('inext').textContent=X('¡Bravo!','Bravo!');$('iskip').style.visibility='hidden';$('intro').scrollTop=0;$('it1').focus({preventScroll:true})}
+function endCarta(){ls.set(carta,'1');cartas.add(carta);carta=null;$('intro').hidden=true;document.body.style.overflow='';maybeShow()}
+const cartas=new Set();
+$('alert').onclick=()=>{if(!V().items.length||wd(S.hoy)===0&&V().corona&&!left())return rank();u.view='reveal';go(firstLeft())};
 $('prev').onclick=()=>go(u.r-1);$('next').onclick=()=>u.r===V().items.length-1?rank():go(u.r+1);
 $('beton').onclick=()=>{u.beton=!u.beton;draw()};
 $('vote').onclick=async()=>{const it=V().items[u.r],p=u.vote[it.dia];if(!it.cartas.some(c=>c.id===p)){$('verr').textContent=X('Primero toca la respuesta que más gracia te haga.','First tap the answer that makes you laugh most.');return}
  const bets={};if(u.beton)for(const c of it.cartas)if(u.bets[c.id])bets[c.id]=u.bets[c.id];if(await send('porra_votar',{d:it.dia,respuesta:p,apuestas:bets},$('verr'),$('vote'))){for(const c of it.cartas)delete u.bets[c.id];delete u.vote[it.dia];u.fx='pop';go(u.r)}};
 $('nq').oninput=e=>{u.nq=e.target.value};
 $('nsend').onclick=async()=>{const x=$('nq').value.trim();if(x.length<5){$('nerr').textContent=X('Escribe una pregunta un poco más larga.','Write a slightly longer question.');return}if(await send('porra_preguntar',{texto:x},$('nerr'),$('nsend'))){u.nq=null;draw();$('nerr').textContent=X('Guardada.','Saved.')}};
-$('rback').onclick=()=>{u.view='reveal';go(0)};$('back').onclick=$('home').onclick=play;$('retry').onclick=()=>refresh();
-addEventListener('hashchange',()=>{k=llave();S=null;showing=false;$('show').hidden=true;paso=-1;$('intro').hidden=true;document.body.style.overflow='';u={view:'play',day:null,r:0,vote:{},bets:{},beton:false,tab:0,editing:null,draft:{},nq:null};load();refresh()});
+$('rback').onclick=()=>{if(!V().items.length)return play();u.view='reveal';go(firstLeft())};$('back').onclick=$('home').onclick=$('hoy').onclick=play;$('retry').onclick=()=>refresh();
+addEventListener('hashchange',()=>{k=llave();S=null;showing=false;$('show').hidden=true;paso=-1;carta=null;$('intro').hidden=true;document.body.style.overflow='';u={view:'play',day:null,r:0,vote:{},bets:{},beton:false,tab:0,editing:null,draft:{},nq:null};load();refresh()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy){if(S&&u.view==='play'&&!u.editing&&document.activeElement!==$('a'))u.day=null;refresh()}});
 setInterval(()=>{if(!document.hidden&&!busy&&document.activeElement?.tagName!=='SELECT')refresh(true)},60000);
 refresh();
