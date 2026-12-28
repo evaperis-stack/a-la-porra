@@ -74,17 +74,15 @@ textarea{display:block;width:100%;min-height:84px;border:3px solid var(--line);b
 <style>#msg{padding:26px 22px;margin-bottom:28px}#msg h2{font-size:30px;margin:0 0 10px}#msg button{margin-top:18px}#hi{margin:2px 0 8px;font-size:16px}.tr{display:block;min-height:44px;background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:4px 18px 10px;font-size:17px;text-align:left}.an .tr{padding:0 18px 10px;font-size:17px}#qtr{padding:0;margin:-8px 0 8px}.trad{padding:0 18px 12px;font-size:19px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}.trad a{color:inherit}.trad small{display:block;font-size:14px;opacity:.75}#qtrad{padding:0 0 12px}#pz .tr,#pz .trad{padding-left:0}#alert{width:100%;text-align:left;border:0;border-radius:20px;background:var(--deep);color:var(--gold);padding:15px 18px;margin-bottom:14px;font-size:19px;font-weight:800;line-height:1.3}#days button:disabled{opacity:.35;cursor:default}.busy{pointer-events:none;opacity:.6}</style>
 <style>
 #show,#intro{position:fixed;inset:0;z-index:9;overflow:hidden;background:#ffc23d;color:#35140c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 18px;text-align:center}
-#show h2{font-size:clamp(36px,11vw,60px)}#show p{max-width:24em}#intro{gap:16px;background:var(--bg);color:var(--ink);overflow-y:auto;justify-content:safe center}#intro h2{font-size:clamp(32px,9.5vw,50px)}#intro p{max-width:21em}#it2{font-size:clamp(21px,5.8vw,26px);line-height:1.4}#ipic{width:min(100%,400px);height:min(34vh,250px);flex:none;background:var(--gold);border-radius:30px;display:grid;place-items:center;padding:16px}#ipic svg{display:block;width:auto;max-width:100%;height:100%;min-height:0;overflow:visible}#intro .big{max-width:400px;min-height:68px;font-size:28px;flex:none}#intro .inst{background:#e5332a}#pinst{background:#e5332a;margin-bottom:12px;font-size:22px;min-height:54px}#dots{display:flex;gap:10px}#dots i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line)}#dots i.on{background:var(--line)}#stage{position:relative;width:min(100%,400px,62vh);aspect-ratio:36/27;flex:none}
-#stage svg.w{position:absolute;inset:0 0 auto;width:100%;height:auto;overflow:visible}#stage .s{position:absolute;width:17%;overflow:visible}
+#show h2{font-size:clamp(36px,11vw,60px)}#show p{max-width:24em}#intro{gap:16px;background:var(--bg);color:var(--ink);overflow-y:auto;justify-content:safe center}#intro h2{font-size:clamp(32px,9.5vw,50px)}#intro p{max-width:21em}#it2{font-size:clamp(21px,5.8vw,26px);line-height:1.4}#ipic{width:min(100%,400px);height:min(34vh,250px);flex:none;background:var(--gold);border-radius:30px;display:grid;place-items:center;padding:16px}#ipic svg{display:block;width:auto;max-width:100%;height:100%;min-height:0;overflow:visible}#intro .big{max-width:400px;min-height:68px;font-size:28px;flex:none}#intro .inst{background:#e5332a}#avi{background:var(--gold);color:#35140c;font-size:22px;min-height:56px;margin-top:14px}#avip:not(:empty){margin-top:10px}#pinst{background:#e5332a;margin-bottom:12px;font-size:22px;min-height:54px}#dots{display:flex;gap:10px}#dots i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line)}#dots i.on{background:var(--line)}#stage{position:relative;width:min(100%,400px,62vh);aspect-ratio:36/27;flex:none}
+#stage svg.w{position:absolute;inset:0 0 auto;width:100%;height:auto;overflow:visible}#stage .s{position:absolute;width:17%;height:auto;will-change:transform}
 #show .big{max-width:400px;min-height:72px;font-size:30px;background:#5a2415;color:#fffdf9;position:relative;z-index:1}#show .txt{min-height:48px;position:relative;z-index:1}
 #show.go .big,#show.go .txt,#show.go h2,#show.go p{opacity:0;transition:opacity .2s;pointer-events:none}#show.bye{opacity:0;transition:opacity .35s}
-.an{position:relative}.deal .an{animation:cae .55s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(var(--i)*.13s)}
-.deal .an::after{content:"";position:absolute;inset:0;pointer-events:none;transform-origin:50% 100%;background:linear-gradient(to bottom left,#f0a436 49.5%,#35140c 50% 51.5%,transparent 52%) 0 0/50% 62% no-repeat,linear-gradient(to bottom right,#f0a436 49.5%,#35140c 50% 51.5%,transparent 52%) 100% 0/50% 62% no-repeat,#ffc23d;border-radius:20px;animation:abre .4s ease-in both;animation-delay:calc(var(--i)*.13s + .85s)}
-@keyframes cae{from{transform:translateY(-70vh) rotate(var(--g))}}@keyframes abre{to{transform:scaleY(0)}}
+.an{position:relative}.deal .an{animation:nota .34s cubic-bezier(.2,.9,.35,1.25) both;animation-delay:calc(var(--i)*55ms + 80ms)}
+@keyframes nota{from{opacity:0;transform:translateY(46px) rotate(var(--g)) scale(.9)}}
 .pop .an{animation:pum .45s cubic-bezier(.2,.9,.3,1.5) both;animation-delay:calc(var(--i)*.15s + .6s)}@keyframes pum{from{opacity:0;transform:scale(.6) rotate(var(--g))}}
 .pop+#verr{display:none}#how.drum{animation:drum .09s linear 10 alternate}@keyframes drum{from{transform:translateX(-2px) rotate(-.6deg)}to{transform:translateX(2px) rotate(.6deg)}}
 h2:focus,h2:focus-visible{outline:none}@media(max-height:480px){#show{gap:4px;padding:8px 18px}#show h2{font-size:26px}#show p{display:none}#stage{width:42vh}#show .big{min-height:50px;font-size:24px}}
-@media (prefers-reduced-motion:reduce){.deal .an::after{display:none}}
 </style>
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="it1" hidden><p id="ihi"></p><div id="ipic" aria-hidden="true"></div><h2 id="it1" tabindex="-1"></h2><p id="it2"></p><div id="dots" aria-hidden="true"></div><button class="big inst" id="iinst" hidden></button><button class="big" id="inext"></button><button class="txt" id="iskip"></button></div>
 <div id="show" role="dialog" aria-modal="true" aria-labelledby="st" hidden><h2 id="st"></h2><p id="sp"></p><div id="stage" aria-hidden="true"></div><button class="big" id="sgo"></button><button class="txt" id="sno"></button></div>
@@ -94,26 +92,27 @@ h2:focus,h2:focus-visible{outline:none}@media(max-height:480px){#show{gap:4px;pa
 <div class="card"><p id="dayname"></p><h2 id="q"></h2><div id="qt"></div>
 <div id="form"><label for="a" id="la">Tu respuesta</label><textarea id="a" maxlength="240"></textarea><button class="big" id="send">¡A la porra!</button><p id="err" role="status"></p></div>
 <div id="sent" hidden><p class="mine" id="mine"></p><p id="note" style="margin-top:12px"></p><button class="txt" id="edit">Cambiar mi respuesta</button></div></div>
+<button class="big" id="avi" hidden></button><p id="avip" role="status"></p>
 <div id="who"><h3 id="count"></h3><ul class="chips" id="yes"></ul><div id="left"><h3 id="falt">Faltan</h3><ul class="chips" id="no"></ul></div></div>
-<div id="un"><p id="when"></p><button class="txt" id="help"></button></div>
+<div id="un"><p id="when"></p><button class="txt" id="help"></button> <button class="txt" id="avino" hidden></button></div>
 </section>
 <style>
 .mini svg[role=img]{display:none}.mini h1{font-size:28px;padding-bottom:12px}
 #reveal,#rank{padding-bottom:28px}#reveal h2,#rank h2{font-size:clamp(29px,7.5vw,40px);margin:6px 0 10px}
-#beton{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:8px 0;margin:8px 0 12px}#beton i{flex:none;width:52px;height:30px;border-radius:99px;box-shadow:inset 0 0 0 3px var(--line);padding:6px}#beton i::before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:var(--line)}#beton[aria-checked=true] i{background:var(--gold)}#beton[aria-checked=true] i::before{margin-left:22px;background:#35140c}
+
 #cards{display:grid;gap:10px;margin-bottom:14px}.an{background:var(--card);border-radius:20px;overflow:hidden}.an button,.an .res{display:block;width:100%;text-align:left;border:0;background:none;padding:15px 18px;font-size:22px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}.an button:disabled{cursor:default}.an small{display:block;font-size:16px;font-weight:700;margin-top:4px}
 .an.sel,.an.top{background:var(--gold);color:#35140c}.an label{display:flex;align-items:center;gap:10px;padding:0 18px 14px}.an select{flex:1;font:inherit;color:inherit;min-height:46px;border:2px solid currentColor;border-radius:12px;background:transparent;padding:4px 10px}.an option{background:#fff;color:#35140c}
 .an .res{display:grid;grid-template-columns:1fr auto;gap:12px}.an .res b{font:400 26px "Lilita One",Nunito,sans-serif;text-align:right}
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.nav .big{font-size:21px;padding:8px}.nav .big:disabled{opacity:.4}
 </style>
 <section id="reveal" hidden><p id="rday"></p><h2 id="rq" tabindex="-1"></h2><div id="rqt"></div><p id="how"></p>
-<button id="beton" role="switch"><i></i><span>Jugar a la porra: apostar quién ha escrito cada una</span></button><div id="cards"></div>
+<div id="cards"></div>
 <p id="verr" role="status"></p><button class="big" id="hoy" hidden></button><button class="big" id="vote">Votar y ver quién es</button>
 <div class="nav"><button class="big" id="prev">Anterior</button><button class="big" id="next">Siguiente</button></div>
 <button class="txt" id="again">Ver el destape otra vez</button>
 <button class="txt" id="back">Volver a las preguntas</button></section>
 <style>
-#ihi{font-size:20px}#it2{white-space:pre-line}#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 20px}#tabs button{border:0;border-radius:14px;background:none;box-shadow:inset 0 0 0 2px var(--line);padding:6px 4px}#tabs button[aria-pressed=true]{background:var(--deep);color:var(--ondeep);box-shadow:none}
+#ihi{font-size:20px}#it2{white-space:pre-line}#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 20px}#tabs button{border:0;border-radius:14px;background:none;box-shadow:inset 0 0 0 2px var(--line);padding:6px 4px}#tabs button[aria-pressed=true]{background:var(--deep);color:var(--ondeep);box-shadow:none}
 #pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;margin-bottom:18px}#pod div{text-align:center;font-size:20px;font-weight:800;line-height:1.25}#pod svg{display:block;width:58px;margin:0 auto 4px}#pod p{margin-top:8px;border-radius:16px 16px 0 0;background:var(--deep);color:var(--ondeep);display:grid;place-content:center;font:400 34px/1 "Lilita One",Nunito,sans-serif}#pod p span{font:700 15px Nunito,sans-serif;margin-top:4px}#pod .p1 p{background:var(--gold);color:#35140c}
 #crown,#prizes{margin-top:18px}#crown h3,#prizes h3{font-size:25px;margin-bottom:8px}#crown textarea{min-height:84px}#prizes dl{margin:0}#prizes dt{font-size:16px}#prizes dd{margin:0 0 14px;font-size:21px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
 </style>
@@ -135,14 +134,14 @@ const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const llave=()=>{const h=(location.hash.match(/^#(?:k=)?([a-z0-9-]{8,40})$/)||[])[1];if(h)ls.set('porra-llave',h);return h||ls.get('porra-llave')};
 let k=llave(),S=null,busy=false,seq=0;
-let u={view:'play',day:null,r:0,vote:{},bets:{},beton:false,tab:0,editing:null,draft:{},nq:null};
-const keep=()=>ls.set('porra-u-'+k,JSON.stringify({vote:u.vote,bets:u.bets,beton:u.beton,draft:u.draft}));
-const load=()=>{try{Object.assign(u,JSON.parse(ls.get('porra-u-'+k))||{})}catch(e){}};load();
+let u={view:'play',day:null,r:0,vote:{},tab:0,editing:null,draft:{},nq:null};
+const keep=()=>ls.set('porra-u-'+k,JSON.stringify({vote:u.vote,draft:u.draft}));
+const load=()=>{try{const o=JSON.parse(ls.get('porra-u-'+k))||{};u.vote=o.vote||{};u.draft=o.draft||{}}catch(e){}};load();
 let lang=ls.get('porra-lang')||(/^en/i.test(navigator.language)?'en':'es');
 const X=(a,b)=>lang==='en'?b:a;
 const FIJOS={la:['Tu respuesta','Your answer'],send:['¡A la porra!','To heck with it!'],edit:['Cambiar mi respuesta','Change my answer'],falt:['Faltan','Still to answer'],vote:['Votar y ver quién es','Vote and see who wrote it'],prev:['Anterior','Back'],back:['Volver a la pregunta de hoy','Back to today’s question'],rkt:['El podio','The podium'],lnq:['Tu pregunta para los próximos días','Your question for the coming days'],nsend:['Guardar mi pregunta','Save my question'],ptit:['Premios tontos','Silly awards'],rback:['Las respuestas','The answers'],home:['La pregunta de hoy','Today’s question'],help:['¿Cómo se juega?','How to play'],again:['Ver el destape otra vez','Watch the reveal again'],hoy:['Contestar la de hoy','Answer today’s question'],st:['¡Se destapa lo de ayer!','Yesterday’s answers are in!'],sgo:['¡A la porra!','To heck with it!'],sno:['Saltar y votar','Skip and vote'],retry:['Probar otra vez','Try again']};
 const ERR={'Esa pregunta ya está cerrada.':'That question is closed.','Escribe una respuesta de hasta 240 letras.':'Write an answer of up to 240 characters.','La votación ya está cerrada.':'Voting is closed.','Elige una respuesta.':'Choose an answer.','Esa respuesta no se puede votar.':'You can’t vote for that answer.','La corona no es tuya esta semana.':'The crown isn’t yours this week.','Escribe una pregunta de entre 5 y 140 letras.':'Write a question of 5 to 140 characters.','Tu pregunta ya ha salido.':'Your question has already been used.'};
-function fijos(){document.documentElement.lang=lang;for(const i in FIJOS)$(i).textContent=X(...FIJOS[i]);$('beton').lastElementChild.textContent=X('Apostar quién ha escrito cada una (si quieres)','Guess who wrote each one (optional)');$('tabs').setAttribute('aria-label',X('Qué ranking ver','Which ranking to see'));}
+function fijos(){document.documentElement.lang=lang;for(const i in FIJOS)$(i).textContent=X(...FIJOS[i]);$('tabs').setAttribute('aria-label',X('Qué ranking ver','Which ranking to see'));}
 fijos();
 // Traducción con MyMemory (gratis, sin cuenta). Se envía solo el texto, sin nombres.
 const TR=new Map(),plain=s=>new DOMParser().parseFromString(s,'text/html').body.textContent.trim();
@@ -158,11 +157,6 @@ function trad(x,de,id){ // botón de traducir, o la traducción si ya se ha pedi
  if(v?.no){const p=el('div','','trad'),l=el('a',X('No ha salido. Ver en Google Translate','That didn’t work. Open in Google Translate'));l.href='https://translate.google.com/?sl='+de+'&tl='+lang+'&op=translate&text='+encodeURIComponent(x);l.target='_blank';l.rel='noopener noreferrer';p.append(l);if(id)p.id=id+'ad';return[p]}
  const b=el('button',v?X('Traduciendo…','Translating…'):X('Traducir al español','Translate to English'),'tr');if(id)b.id=id;b.disabled=!!v;
  b.onclick=async()=>{TR.set(k0,{});draw();try{TR.set(k0,{ok:await traduce(x,de,lang)})}catch(e){TR.set(k0,{no:1})}if(S)draw()};return[b]}
-// Al enviar una respuesta se guarda también traducida; si falla, se reintenta la próxima vez que esa persona entre
-const enviada=new Set();
-async function guardaTraducciones(){
- for(const q of S?.dias||[]){const x=q.mia,id=k+q.dia+x,kk=k;if(!x||q.sintrad!==true||enviada.has(id))continue;enviada.add(id);
-  try{const r=await traduce(x,lang,lang==='en'?'es':'en');if(kk===k)await rpc('porra_traducida',{d:q.dia,texto:x,traduccion:r.slice(0,800)})}catch(e){}}}
 // Si una respuesta llega sin traducir, se traduce al mostrarla, sin avisar de que era de otro idioma
 const legible=c=>{if(!c.pend||c.mia||c.pend===lang)return c.texto;const id='p'+c.pend+lang+c.texto,v=TR.get(id);if(v)return v.ok||(v.no?c.texto:X('Abriendo…','Opening…'));
  TR.set(id,{});traduce(c.texto,c.pend,lang).then(x=>TR.set(id,{ok:x}),()=>TR.set(id,{no:1})).then(()=>{if(S)draw()});return X('Abriendo…','Opening…')};
@@ -181,7 +175,7 @@ function take(j){if(j.error){S=null;msg(X('Este enlace no funciona','This link d
 async function refresh(quiet){
  if(!SUPABASE_URL||!SUPABASE_CLAVE)return msg('Falta conectar el juego','Hay que poner los dos datos de Supabase en este archivo.',false);
  if(!k)return msg(X('Entra con tu enlace','Open your own link'),X('Abre el enlace que te mandaron por WhatsApp. Cada uno tiene el suyo.','Use the link you were sent on WhatsApp. Everyone has their own.'),false);
- const n=++seq;try{const j=await rpc('porra_ver');if(n!==seq||busy)return;const old=JSON.stringify(S);if(take(j)){if(!quiet||old!==JSON.stringify(j)){if(!showing)draw()}maybeIntro();maybeShow();guardaTraducciones()}}catch(e){if(!S)msg(X('No hemos podido entrar','We couldn’t get in'),e.message,true)}}
+ const n=++seq;try{const j=await rpc('porra_ver');if(n!==seq||busy)return;const old=JSON.stringify(S);if(take(j)){if(!quiet||old!==JSON.stringify(j)){if(!showing)draw()}maybeIntro();maybeShow();if(!quiet)miraAvisos()}}catch(e){if(!S)msg(X('No hemos podido entrar','We couldn’t get in'),e.message,true)}}
 async function send(f,a,err,btn){if(busy)return false;busy=true;seq++;btn.classList.add('busy');err.textContent='';try{return take(await rpc(f,a))}catch(e){err.textContent=e.message;return false}finally{busy=false;btn.classList.remove('busy')}}
 const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+X(' y ',' and ')+a.at(-1);
 const V=()=>S.votacion,ayer=()=>V()?.items.find(i=>i.abierta),left=()=>{const i=ayer();return i&&!i.votado&&i.cartas.some(c=>!c.mia)?1:0};
@@ -208,29 +202,28 @@ function drawVote(){
  const v=V();u.r=Math.min(u.r,v.items.length-1);const r=u.r,it=v.items[r],sh=it.visto,o=[...it.cartas],mx=Math.max(1,...o.map(c=>c.votos||0)),can=o.some(c=>!c.mia);
  $('rday').textContent=dq(it.dia);$('rq').textContent=it.pregunta;$('rqt').replaceChildren(...trad(it.pregunta,it.pidioma));
  $('how').textContent=sh?(!it.abierta?X('Votación cerrada.','Voting is closed.'):X('Un voto, un punto. Se puede votar hasta las 9:00 de la mañana.','One vote, one point. Voting is open until 8:00 am UK time.')):can?X('Toca la que más gracia te haga.','Tap the one that makes you laugh most.'):X('Ese día solo contestaste tú.','You were the only one who answered that day.');
- $('beton').hidden=sh||!can;$('beton').setAttribute('aria-checked',u.beton);$('vote').hidden=sh||!can;
+ $('vote').hidden=sh||!can;
  if(sh)o.sort((a,b)=>b.votos-a.votos);const pick=u.vote[it.dia];
  $('cards').replaceChildren(...o.map(c=>{
-  if(sh){const e=el('div','','an'+(c.votos===mx?' top':'')),x=el('div','','res'),l=el('div',c.nombre);l.append(el('small',c.original?c.texto:legible(c)));if(c.mivoto)l.append(el('small',X('Tu voto','Your vote')));if(c.apuesta)l.append(el('small',c.apuesta===c.nombre?X('Apuesta acertada: +1 en la porra','Right guess: +1 in side bets'):X(`Apostaste por ${c.apuesta}`,`You guessed ${c.apuesta}`)));x.append(l,el('b',c.votos?pl(c.votos,X('voto','vote'),X('votos','votes')):''));e.append(x,...original(c));return e}
+  if(sh){const e=el('div','','an'+(c.votos===mx?' top':'')),x=el('div','','res'),l=el('div',c.nombre);l.append(el('small',c.original?c.texto:legible(c)));if(c.mivoto)l.append(el('small',X('Tu voto','Your vote')));x.append(l,el('b',c.votos?pl(c.votos,X('voto','vote'),X('votos','votes')):''));e.append(x,...original(c));return e}
   const on=pick===c.id,e=el('div','','an'+(on?' sel':'')),b=el('button',legible(c));b.setAttribute('aria-pressed',on);if(c.mia){b.disabled=true;b.append(el('small',X('Es la tuya, no te puedes votar','This one’s yours, you can’t vote for it')))}else if(on)b.append(el('small',X('Tu voto','Your vote')));
   b.onclick=()=>{u.vote[it.dia]=c.id;$('verr').textContent='';draw();$('cards').querySelector('.sel button').focus()};e.append(b);
-  if(u.beton&&!c.mia){const l=el('label',X('Es de','Written by')),s=el('select');s.id='bet'+c.id;s.append(new Option(X('No apuesto','No guess'),''),...S.nombres.filter(n=>n!==S.yo).map(n=>new Option(n,n)));s.value=u.bets[c.id]||'';s.onchange=()=>{if(s.value)u.bets[c.id]=s.value;else delete u.bets[c.id];keep()};l.append(s);e.append(l)}
   return e}));
  $('cards').className=u.fx||'';[...$('cards').children].forEach((e,i,a)=>{e.style.setProperty('--i',u.fx==='pop'?a.length-1-i:i);e.style.setProperty('--g',(i%2?6:-6)+'deg')});$('how').classList.toggle('drum',u.fx==='pop');if(u.fx==='pop'){$('how').textContent=X('Redoble de tambores…','Drum roll…');const n=o.length;clearTimeout(fxT);fxT=setTimeout(()=>{if(S&&u.view==='reveal'&&u.r===r)draw()},calm()?0:1100+n*150)}u.fx='';$('again').hidden=!it.abierta;$('hoy').hidden=!sh||!it.abierta||!!S.dias.at(-1)?.mia;$('prev').disabled=r===0;$('next').textContent=r===v.items.length-1?X('Ver el podio','See the podium'):X('Siguiente','Next')}
 const CROWN='<svg viewBox="0 0 60 40" aria-hidden="true"><path d="M5 34L2 9l15 11L30 3l13 17L58 9l-3 25z" fill="#ffc23d" stroke="#35140c" stroke-width="3.5" stroke-linejoin="round"/><circle cx="30" cy="25" r="4" fill="#e5332a"/></svg>';
 function drawRank(){
- const v=V(),C=v.corona,P=[v.podio,C||{podio:[],yo:0},v.anio,v.porra][u.tab],T=P.podio,un=u.tab===3?X(['acierto','aciertos'],['right guess','right guesses']):X(['punto','puntos'],['point','points']);
- $('left7').textContent=[X('La clasificación es secreta. ¡El domingo a las 9:00 se descubre!','The scores are secret. All will be revealed on Sunday at 8:00 am UK time!'),C?X('La última corona entregada.','The latest crown.'):X('La primera corona saldrá un domingo a las 9:00.','The first crown will be awarded on a Sunday at 8:00 am UK time.'),X('Los puntos de todo el año. Se suman cada domingo, con la corona.','This year’s points. They’re added up every Sunday, with the crown.'),X('Quién adivina más veces de quién es cada respuesta.','Who guesses best who wrote each answer.')][u.tab];
- $('tabs').replaceChildren(...X(['Semana','Corona','Año','Porra'],['Week','Crown','Year','Bets']).map((x,i)=>{const b=el('button',x);b.setAttribute('aria-pressed',i===u.tab);b.onclick=()=>{u.tab=i;draw();$('tabs').children[i].focus()};return b}));
+ const v=V(),C=v.corona,P=[v.podio,C||{podio:[],yo:0},v.anio][u.tab],T=P.podio,un=X(['punto','puntos'],['point','points']);
+ $('left7').textContent=[X('La clasificación es secreta. ¡El domingo a las 9:00 se descubre!','The scores are secret. All will be revealed on Sunday at 8:00 am UK time!'),C?X('La última corona entregada.','The latest crown.'):X('La primera corona saldrá un domingo a las 9:00.','The first crown will be awarded on a Sunday at 8:00 am UK time.'),X('Los puntos de todo el año. Se suman cada domingo, con la corona.','This year’s points. They’re added up every Sunday, with the crown.')][u.tab];
+ $('tabs').replaceChildren(...X(['Semana','Corona','Año'],['Week','Crown','Year']).map((x,i)=>{const b=el('button',x);b.setAttribute('aria-pressed',i===u.tab);b.onclick=()=>{u.tab=i;draw();$('tabs').children[i].focus()};return b}));
  $('pod').replaceChildren(...[1,0,2].map(i=>{const c=el('div','','p'+(i+1)),x=T[i];if(!u.tab){if(!i)c.innerHTML=CROWN;const b=el('p','?');b.style.height=[150,112,84][i]+'px';c.append(b);return c}if(!x)return c;if(!i)c.innerHTML=CROWN;x.quien.forEach(m=>{const e=el('span',m);e.style.display='block';c.append(e)});const b=el('p',String(i+1));b.style.height=[150,112,84][i]+'px';b.append(el('span',pl(x.n,...un)));c.append(b);return c}));
- $('me').textContent=T.length||!u.tab?X(`Tú llevas ${pl(P.yo,...un)}. Esto solo lo ves tú.`,`You have ${pl(P.yo,...un)}. Only you can see this.`):u.tab===3?X('Todavía nadie ha acertado ninguna apuesta.','Nobody has guessed right yet.'):'';
+ $('me').textContent=T.length||!u.tab?X(`Tú llevas ${pl(P.yo,...un)}. Esto solo lo ves tú.`,`You have ${pl(P.yo,...un)}. Only you can see this.`):'';
  const w=C?.podio[0]?.quien||[],end=!!C&&u.tab===1;$('crown').hidden=!end||!w.length;$('prizes').hidden=!end||!C.premios;
  if(end&&w.length){$('cwho').textContent=X('La corona es de ','The crown goes to ')+lista(w);$('ctxt').textContent=C.gano?(C.mipregunta?X('Tu pregunta está guardada. Saldrá uno de los próximos días.','Your question is saved. It will come up in the next few days.'):X('Te toca elegir una pregunta. Saldrá uno de los próximos días.','You get to choose a question. It will come up in the next few days.')):w.length>1?X('Cada uno elige una pregunta de los próximos días.','Each of them chooses a question for the next few days.'):X('Le toca elegir una pregunta de los próximos días.','They get to choose a question for the next few days.');$('cform').hidden=!C.gano;if(document.activeElement!==$('nq'))$('nq').value=u.nq??C.mipregunta??''}
  if(end&&C.premios){const p=C.premios,q=x=>`${x.nombre}: «${x.texto}»`;$('pz').replaceChildren(...[p.votada&&[X('La más votada','Most voted'),q(p.votada),p.votada],p.corta&&[X('El telegrama, la respuesta más corta','The telegram: shortest answer'),q(p.corta),p.corta],p.tarde&&[X('A última hora, quien más apura','Last-minute award'),p.tarde.nombre]].filter(Boolean).flatMap(([a,b,c])=>{const d=el('dd',b);if(c)d.append(...original(c));return[el('dt',a),d]}))}}
 const top=i=>{draw();scrollTo(0,0);$(i).focus({preventScroll:true})},go=n=>{u.r=n;$('verr').textContent='';const it=V().items[n];if(!it.visto&&!u.fx&&!dealt.has(it.dia)){dealt.add(it.dia);u.fx='deal'}top('rq')},rank=()=>{u.view='rank';u.tab=wd(S.hoy)===0&&V().corona?1:0;top('rkt')},play=()=>{u.view='play';draw();scrollTo(0,0)};
 $('a').oninput=e=>{u.draft[u.day]=e.target.value;keep()};
 $('send').onclick=async()=>{const x=$('a').value.trim(),d=u.day;if(!x){$('err').textContent=X('Escribe algo, lo primero que se te ocurra.','Write something, the first thing that comes to mind.');$('a').focus();return}
- if(await send('porra_responder',{d,texto:x},$('err'),$('send'))){delete u.draft[d];u.editing=null;draw();guardaTraducciones();const h=document.querySelector('header');h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});h.classList.remove('kick');void h.offsetWidth;h.classList.add('kick');setTimeout(()=>h.classList.remove('kick'),1400)}};
+ if(await send('porra_responder',{d,texto:x},$('err'),$('send'))){delete u.draft[d];u.editing=null;draw();const h=document.querySelector('header');h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});h.classList.remove('kick');void h.offsetWidth;h.classList.add('kick');setTimeout(()=>h.classList.remove('kick'),1400)}};
 $('edit').onclick=()=>{u.editing=u.day;draw();$('a').focus()};
 // El destape: pantalla completa la primera vez que se entra cada mañana, a partir de las 9:00
 const visto=()=>'porra-destape-'+k+'-'+ayer().dia,firstLeft=()=>{const n=V().items.findIndex(i=>i.abierta);return n<0?V().items.length-1:n};
@@ -240,15 +233,17 @@ function openShow(){
  const n=ayer().cartas.length,m=Math.min(26,Math.max(12,n));showing=true;fijos();
  $('sp').textContent=X(`${pl(n,'respuesta','respuestas')} en sobre cerrado. ¿De quién será cada una?`,`${pl(n,'answer','answers')} in sealed envelopes. Who wrote what?`);
  const w=document.querySelector('header svg').cloneNode(true);w.setAttribute('class','w');w.removeAttribute('role');w.querySelector('#her').removeAttribute('id');
- $('stage').innerHTML=SOBRE.repeat(m);$('stage').prepend(w);
+ $('stage').innerHTML=`<img class="s" alt="" src="data:image/svg+xml,${encodeURIComponent(SOBRE.replace('<svg class="s"','<svg xmlns="http://www.w3.org/2000/svg" width="180" height="126"'))}">`.repeat(m);$('stage').prepend(w);
  [...$('stage').querySelectorAll('.s')].forEach((e,i)=>{const f=Math.floor(i/6),c=i%6;e.style.left=(c*16.2+(f%2?5:0)-1)+'%';e.style.bottom=(f*8.5-2)+'%';e.style.zIndex=9-f;e.style.transform=`rotate(${(i*47%31)-15}deg)`});
  $('show').className='';$('show').hidden=false;document.body.style.overflow='hidden';$('sgo').focus({preventScroll:true})}
 function endShow(){if(!showing)return;showing=false;if(ayer()){ls.set(visto(),'1');cartas.add(visto())}dealt.clear();u.view='reveal';go(firstLeft());$('show').classList.add('bye');setTimeout(()=>{if(!showing){$('show').hidden=true;$('stage').replaceChildren()}},360);document.body.style.overflow=''}
 $('sno').onclick=endShow;$('show').onkeydown=e=>{if(e.key==='Escape')endShow();if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('sgo')?$('sno'):$('sgo')).focus()}};
 $('sgo').onclick=()=>{if(!showing||$('show').classList.contains('go'))return;if(calm())return endShow();$('show').classList.add('go');
  const w=$('stage').firstChild;w.classList.add('kick');w.animate([{transform:'none'},{transform:'translateY(5%) scaleY(.93)',offset:.18},{transform:'translateY(-16%)',offset:.5},{transform:'none'}],{duration:650,easing:'ease-out'});
- $('stage').querySelectorAll('.s').forEach((e,i,a)=>{const g=i/a.length*Math.PI*2+i,r=innerHeight*.75+i%4*60;e.animate([{transform:e.style.transform},{transform:`translate(${Math.cos(g)*innerWidth*.28}px,${-120-i%5*40}px) rotate(${i%2?200:-200}deg) scale(1.5)`,offset:.4},{transform:`translate(${Math.cos(g)*innerWidth*.9}px,${Math.sin(g)*r}px) rotate(${i%2?620:-620}deg) scale(2.1)`}],{duration:1250+i%5*90,delay:120+i%6*35,easing:'cubic-bezier(.3,.1,.5,1)',fill:'forwards'})});
- setTimeout(endShow,1700)};
+ $('stage').querySelectorAll('.s').forEach((e,i,a)=>{const w=innerWidth,h=innerHeight,k0=i%2?1:-1,vx=k0*(.12+(i*37%60)/100)*Math.min(w,700),vy=-(1.25+(i*53%50)/100)*h,gr=2.35*h,giro=k0*(160+i*71%260),r0=(i*47%31)-15,F=[];
+  for(let n=0;n<=16;n++){const s=n/16*1.25;F.push({transform:`translate(${vx*s}px,${vy*s+gr*s*s}px) rotate(${r0+giro*s}deg)`})}
+  e.animate(F,{duration:1250,delay:110+i%5*28,easing:'linear',fill:'both'})});
+ setTimeout(endShow,1330)};
 // Explicación: sale sola la primera vez que entra cada persona, y luego con «¿Cómo se juega?»
 const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent),MOVIL=IOS||/Android/.test(navigator.userAgent),APP=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const TEL='<svg viewBox="0 0 120 120"><path d="M36 6h48q8 0 8 8v92q0 8-8 8H36q-8 0-8-8V14q0-8 8-8z" fill="#35140c"/><path d="M36 18h48v80H36z" fill="#e4dfd7"/><path d="M44 28h14v14H44zM66 28h14v14H66zM44 50h14v14H44z" fill="#b9aea0"/><path d="M63 47h20v20H63z" fill="#e5332a" stroke="#35140c" stroke-width="3" stroke-linejoin="round"/><path d="M68 57l4 4 7-8" fill="none" stroke="#fffdf9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -271,6 +266,23 @@ function endIntro(){if(carta)return endCarta();if(paso<0)return;paso=-1;ls.set('
 const maybeIntro=()=>{if(S&&paso<0&&!showing&&!carta&&!ls.get('porra-intro3-'+k)&&!introVista.has(k)){introVista.add(k);openIntro()}},introVista=new Set();
 $('inext').onclick=()=>{if(carta)return endCarta();if(paso===pasos().length-1)endIntro();else{paso++;drawIntro()}};$('iskip').onclick=endIntro;$('help').onclick=openIntro;
 $('intro').onkeydown=e=>{if(e.key==='Escape')endIntro();if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('inext')&&$('iskip').style.visibility!=='hidden'?$('iskip'):$('inext')).focus()}};
+// Avisos cada mañana. En iPhone solo existen con el juego instalado en la pantalla.
+const AVISOS='BBTPFVqt6BOiHKe4fpWimO_gMGL3dsoIkDu9p932PYGtNJfmkdsoJ5TeG4x2DF0g9-NxojNmJuc_FoIvEuehAdk',PUEDE='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+let avisos=false,destino=null;
+const b64u=s=>Uint8Array.from(atob((s+'='.repeat(-s.length&3)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const apunta=async x=>{const c=await caches.open('porra-avisos'),v=await c.match('datos');await c.put('datos',new Response(JSON.stringify({...(v?await v.json():{}),idioma:lang,...x})))};
+function pintaAvisos(){$('avi').hidden=!PUEDE||!MOVIL||avisos||Notification.permission==='denied';$('avi').textContent=X('Avísame cada mañana','Remind me every morning');$('avino').hidden=!avisos;$('avino').textContent=X('Quitar los avisos','Turn off reminders')}
+async function miraAvisos(){pintaAvisos();if(!PUEDE||Notification.permission!=='granted'||!k)return;
+ try{const r=await navigator.serviceWorker.getRegistration('./'),s=r&&await r.pushManager.getSubscription();if(!s||ls.get('porra-avisos-'+k)!==s.endpoint)return;avisos=true;destino=s.endpoint;r.update().catch(()=>{});await apunta({});pintaAvisos()}catch(e){}}
+$('avi').onclick=async()=>{const kk=k,b=$('avi');b.classList.add('busy');$('avip').textContent='';
+ try{const p=await Notification.requestPermission();if(p!=='granted')throw Error(X('Para recibirlos, tienes que darle permiso.','You need to allow notifications to get them.'));
+  await navigator.serviceWorker.register('sw.js');const r=await navigator.serviceWorker.ready;
+  const s=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(AVISOS)});
+  await apunta({activado:Date.now()});if(await rpc('porra_avisar',{destino:s.endpoint,activo:true})!==true)throw Error(X('No se han podido activar. Inténtalo otra vez.','Couldn’t turn them on. Please try again.'));
+  ls.set('porra-avisos-'+kk,s.endpoint);destino=s.endpoint;avisos=true;$('avip').textContent=X('¡Listo! En unos segundos te llegará uno de prueba.','Done! You’ll get a test one in a few seconds.')}
+ catch(e){$('avip').textContent=/^[A-ZÁÉÍÓÚÑ].*\.$/.test(e.message)&&e.name==='Error'?e.message:X('No se han podido activar en este móvil.','Couldn’t turn them on on this phone.')}
+ finally{b.classList.remove('busy');pintaAvisos()}};
+$('avino').onclick=async()=>{const e=destino;try{await rpc('porra_avisar',{destino:e,activo:false});const r=await navigator.serviceWorker.getRegistration('./'),s=r&&await r.pushManager.getSubscription();if(s)await s.unsubscribe();ls.set('porra-avisos-'+k,'');avisos=false;$('avip').textContent=X('Avisos quitados.','Reminders are off.')}catch(x){$('avip').textContent=X('No se han podido quitar. Inténtalo otra vez.','Couldn’t turn them off. Please try again.')}pintaAvisos()};
 $('again').onclick=()=>{if(!ayer())return;u.view='play';draw();openShow()};
 // Al entrar por la mañana: primero la corona (domingos), luego la risa del día anterior y después el destape
 let carta=null;
@@ -286,13 +298,12 @@ function endCarta(){ls.set(carta,'1');cartas.add(carta);carta=null;$('intro').hi
 const cartas=new Set();
 $('alert').onclick=()=>{if(!V().items.length||wd(S.hoy)===0&&V().corona&&!left())return rank();u.view='reveal';go(firstLeft())};
 $('prev').onclick=()=>go(u.r-1);$('next').onclick=()=>u.r===V().items.length-1?rank():go(u.r+1);
-$('beton').onclick=()=>{u.beton=!u.beton;draw()};
 $('vote').onclick=async()=>{const it=V().items[u.r],p=u.vote[it.dia];if(!it.cartas.some(c=>c.id===p)){$('verr').textContent=X('Primero toca la respuesta que más gracia te haga.','First tap the answer that makes you laugh most.');return}
- const bets={};if(u.beton)for(const c of it.cartas)if(u.bets[c.id])bets[c.id]=u.bets[c.id];if(await send('porra_votar',{d:it.dia,respuesta:p,apuestas:bets},$('verr'),$('vote'))){for(const c of it.cartas)delete u.bets[c.id];delete u.vote[it.dia];u.fx='pop';go(u.r)}};
+ if(await send('porra_votar',{d:it.dia,respuesta:p},$('verr'),$('vote'))){delete u.vote[it.dia];u.fx='pop';go(u.r)}};
 $('nq').oninput=e=>{u.nq=e.target.value};
 $('nsend').onclick=async()=>{const x=$('nq').value.trim();if(x.length<5){$('nerr').textContent=X('Escribe una pregunta un poco más larga.','Write a slightly longer question.');return}if(await send('porra_preguntar',{texto:x},$('nerr'),$('nsend'))){u.nq=null;draw();$('nerr').textContent=X('Guardada.','Saved.')}};
 $('rback').onclick=()=>{if(!V().items.length)return play();u.view='reveal';go(firstLeft())};$('back').onclick=$('home').onclick=$('hoy').onclick=play;$('retry').onclick=()=>refresh();
-addEventListener('hashchange',()=>{k=llave();S=null;showing=false;$('show').hidden=true;paso=-1;carta=null;$('intro').hidden=true;document.body.style.overflow='';u={view:'play',day:null,r:0,vote:{},bets:{},beton:false,tab:0,editing:null,draft:{},nq:null};load();refresh()});
+addEventListener('hashchange',()=>{k=llave();S=null;avisos=false;showing=false;$('show').hidden=true;paso=-1;carta=null;$('intro').hidden=true;document.body.style.overflow='';u={view:'play',day:null,r:0,vote:{},tab:0,editing:null,draft:{},nq:null};load();refresh()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy){if(S&&u.view==='play'&&!u.editing&&document.activeElement!==$('a'))u.day=null;refresh()}});
 setInterval(()=>{if(!document.hidden&&!busy&&document.activeElement?.tagName!=='SELECT')refresh(true)},60000);
 refresh();
