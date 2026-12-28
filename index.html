@@ -264,7 +264,7 @@ function drawIntro(){const P=pasos(),[pic,a,b]=P[paso],fin=paso===P.length-1;$('
 function openIntro(){paso=0;$('intro').hidden=false;document.body.style.overflow='hidden';drawIntro()}
 function endIntro(){if(carta)return endCarta();if(paso<0)return;paso=-1;ls.set('porra-intro3-'+k,'1');$('intro').hidden=true;document.body.style.overflow='';scrollTo(0,0);maybeShow()}
 const maybeIntro=()=>{if(S&&paso<0&&!showing&&!carta&&!ls.get('porra-intro3-'+k)&&!introVista.has(k)){introVista.add(k);openIntro()}},introVista=new Set();
-$('inext').onclick=()=>{if(carta)return endCarta();if(paso===pasos().length-1)endIntro();else{paso++;drawIntro()}};$('iskip').onclick=endIntro;$('help').onclick=openIntro;
+$('inext').onclick=()=>{if(carta==='aviso'){const p=activar();$('inext').classList.add('busy');return p.finally(()=>{$('inext').classList.remove('busy');if(carta==='aviso')endCarta()})}if(carta)return endCarta();if(paso===pasos().length-1)endIntro();else{paso++;drawIntro()}};$('iskip').onclick=endIntro;$('help').onclick=openIntro;
 $('intro').onkeydown=e=>{if(e.key==='Escape')endIntro();if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('inext')&&$('iskip').style.visibility!=='hidden'?$('iskip'):$('inext')).focus()}};
 // Avisos cada mañana. En iPhone solo existen con el juego instalado en la pantalla.
 const AVISOS='BBTPFVqt6BOiHKe4fpWimO_gMGL3dsoIkDu9p932PYGtNJfmkdsoJ5TeG4x2DF0g9-NxojNmJuc_FoIvEuehAdk',PUEDE='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
@@ -274,27 +274,34 @@ const apunta=async x=>{const c=await caches.open('porra-avisos'),v=await c.match
 function pintaAvisos(){$('avi').hidden=!PUEDE||!MOVIL||avisos||Notification.permission==='denied';$('avi').textContent=X('Avísame cada mañana','Remind me every morning');$('avino').hidden=!avisos;$('avino').textContent=X('Quitar los avisos','Turn off reminders')}
 async function miraAvisos(){pintaAvisos();if(!PUEDE||Notification.permission!=='granted'||!k)return;
  try{const r=await navigator.serviceWorker.getRegistration('./'),s=r&&await r.pushManager.getSubscription();if(!s||ls.get('porra-avisos-'+k)!==s.endpoint)return;avisos=true;destino=s.endpoint;r.update().catch(()=>{});await apunta({});pintaAvisos()}catch(e){}}
-$('avi').onclick=async()=>{const kk=k,b=$('avi');b.classList.add('busy');$('avip').textContent='';
+async function activar(){const kk=k,b=$('avi');b.classList.add('busy');$('avip').textContent='';
  try{const p=await Notification.requestPermission();if(p!=='granted')throw Error(X('Para recibirlos, tienes que darle permiso.','You need to allow notifications to get them.'));
   await navigator.serviceWorker.register('sw.js');const r=await navigator.serviceWorker.ready;
   const s=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(AVISOS)});
   await apunta({activado:Date.now()});if(await rpc('porra_avisar',{destino:s.endpoint,activo:true})!==true)throw Error(X('No se han podido activar. Inténtalo otra vez.','Couldn’t turn them on. Please try again.'));
   ls.set('porra-avisos-'+kk,s.endpoint);destino=s.endpoint;avisos=true;$('avip').textContent=X('¡Listo! En unos segundos te llegará uno de prueba.','Done! You’ll get a test one in a few seconds.')}
  catch(e){$('avip').textContent=/^[A-ZÁÉÍÓÚÑ].*\.$/.test(e.message)&&e.name==='Error'?e.message:X('No se han podido activar en este móvil.','Couldn’t turn them on on this phone.')}
- finally{b.classList.remove('busy');pintaAvisos()}};
+ finally{b.classList.remove('busy');pintaAvisos()}}
+$('avi').onclick=activar;
 $('avino').onclick=async()=>{const e=destino;try{await rpc('porra_avisar',{destino:e,activo:false});const r=await navigator.serviceWorker.getRegistration('./'),s=r&&await r.pushManager.getSubscription();if(s)await s.unsubscribe();ls.set('porra-avisos-'+k,'');avisos=false;$('avip').textContent=X('Avisos quitados.','Reminders are off.')}catch(x){$('avip').textContent=X('No se han podido quitar. Inténtalo otra vez.','Couldn’t turn them off. Please try again.')}pintaAvisos()};
 $('again').onclick=()=>{if(!ayer())return;u.view='play';draw();openShow()};
 // Al entrar por la mañana: primero la corona (domingos), luego la risa del día anterior y después el destape
 let carta=null;
 const risa=()=>{const d=V()?.items.find(i=>i.dia===plus(S.hoy,-2)&&i.visto),m=d?Math.max(...d.cartas.map(c=>c.votos)):0;return m?{dia:d.dia,p:d.pregunta,n:m,c:d.cartas.filter(c=>c.votos===m)}:null};
 function maybeShow(){
- if(!S||!V()||showing||carta||paso>=0||u.view!=='play'||(document.activeElement===$('a')&&$('a').value))return;
- const C=V().corona,R=risa();
+ if(!S||showing||carta||paso>=0||u.view!=='play'||(document.activeElement===$('a')&&$('a').value))return;
+ if(tocaPedir())return openAviso();if(!V())return;const C=V().corona,R=risa();
  if(C?.podio.length&&!cartas.has('porra-corona-'+k+C.semana)&&!ls.get('porra-corona-'+k+C.semana)){const w=C.podio[0];return openCarta('porra-corona-'+k+C.semana,X('La corona de la semana es de…','This week’s crown goes to…'),lista(w.quien),X(`¡Con ${pl(w.n,'punto','puntos')}!`,`With ${pl(w.n,'point','points')}!`)+(C.gano?X('\nTe toca elegir una pregunta: está en el podio, en «Corona».','\nYou get to choose a question: see “Crown” on the podium.'):''))}
  if(R&&!cartas.has('porra-risa-'+k+R.dia)&&!ls.get('porra-risa-'+k+R.dia))return openCarta('porra-risa-'+k+R.dia,X(`La risa del ${DS.es[wd(R.dia)].toLowerCase()}`,`${DS.en[wd(R.dia)]}’s funniest`),lista(R.c.map(c=>c.nombre)),R.p+'\n'+R.c.map(c=>`«${c.original?c.texto:legible(c)}»`).join('\n')+'\n'+pl(R.n,X('voto','vote'),X('votos','votes')));
  if(left()&&!cartas.has(visto())&&!ls.get(visto()))openShow()}
+// Pantalla para pedir los avisos: al entrar, una vez al día y cuatro como mucho, mientras no se haya contestado
+const CAMPANA='<svg viewBox="0 0 120 120"><path d="M60 12v10" stroke="#35140c" stroke-width="9" stroke-linecap="round"/><path d="M24 90q12-10 12-36 0-30 24-30t24 30q0 26 12 36z" fill="#e5332a" stroke="#35140c" stroke-width="6" stroke-linejoin="round"/><path d="M46 94q2 14 14 14t14-14z" fill="#fffdf9" stroke="#35140c" stroke-width="6" stroke-linejoin="round"/><path d="M48 42q-3 6-3 16" stroke="#fffdf9" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M14 34q-8 12-6 26M106 34q8 12 6 26" stroke="#35140c" stroke-width="6" stroke-linecap="round" fill="none"/></svg>';
+const pedidas=()=>(ls.get('porra-pide-'+k)||'0|').split('|');
+const tocaPedir=()=>{if(!PUEDE||!MOVIL||Notification.permission!=='default'||cartas.has('aviso'+k))return false;const[n,d]=pedidas();return +n<4&&d!==S.hoy};
+function openAviso(){openCarta('aviso',X('Que no se te olvide','Don’t miss a day'),X('¿Te aviso cada mañana?','Shall I remind you every morning?'),X('Toca el botón rojo y después «Permitir». Así sabrás cuándo hay pregunta nueva.','Tap the red button and then “Allow”. That way you’ll know when there’s a new question.'));
+ $('ipic').innerHTML=CAMPANA;$('inext').textContent=X('Sí, avísame','Yes, remind me');$('inext').classList.add('inst');$('iskip').textContent=X('Ahora no','Not now');$('iskip').style.visibility=''}
 function openCarta(id,a,b,c){carta=id;$('intro').hidden=false;document.body.style.overflow='hidden';$('ihi').hidden=false;$('ihi').textContent=a;$('ipic').innerHTML=CROWN.replace('#ffc23d','#fffdf9');$('it1').textContent=b;$('it2').textContent=c;$('dots').replaceChildren();$('iinst').hidden=true;$('inext').textContent=X('¡Bravo!','Bravo!');$('iskip').style.visibility='hidden';$('intro').scrollTop=0;$('it1').focus({preventScroll:true})}
-function endCarta(){ls.set(carta,'1');cartas.add(carta);carta=null;$('intro').hidden=true;document.body.style.overflow='';maybeShow()}
+function endCarta(){$('inext').classList.remove('inst');if(carta==='aviso'){ls.set('porra-pide-'+k,(+pedidas()[0]+1)+'|'+S.hoy);cartas.add('aviso'+k)}else{ls.set(carta,'1');cartas.add(carta)}carta=null;$('intro').hidden=true;document.body.style.overflow='';maybeShow()}
 const cartas=new Set();
 $('alert').onclick=()=>{if(!V().items.length||wd(S.hoy)===0&&V().corona&&!left())return rank();u.view='reveal';go(firstLeft())};
 $('prev').onclick=()=>go(u.r-1);$('next').onclick=()=>u.r===V().items.length-1?rank():go(u.r+1);
