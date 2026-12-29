@@ -265,7 +265,7 @@ function drawIntro(){const P=pasos(),[pic,a,b]=P[paso],fin=paso===P.length-1;$('
 function openIntro(){paso=0;$('intro').hidden=false;document.body.style.overflow='hidden';drawIntro()}
 function endIntro(){if(carta)return endCarta();if(paso<0)return;paso=-1;ls.set('porra-intro3-'+k,'1');$('intro').hidden=true;document.body.style.overflow='';scrollTo(0,0);maybeShow()}
 const maybeIntro=()=>{if(S&&paso<0&&!showing&&!carta&&!ls.get('porra-intro3-'+k)&&!introVista.has(k)){introVista.add(k);openIntro()}},introVista=new Set();
-$('inext').onclick=()=>{if(carta==='aviso'){const p=activar();$('inext').classList.add('busy');return p.finally(()=>{$('inext').classList.remove('busy');if(carta==='aviso')endCarta()})}if(carta)return endCarta();if(paso===pasos().length-1)endIntro();else{paso++;drawIntro()}};$('iskip').onclick=endIntro;$('help').onclick=openIntro;
+$('inext').onclick=()=>{if(carta==='aviso'){activar();return endCarta()}if(carta)return endCarta();if(paso===pasos().length-1)endIntro();else{paso++;drawIntro()}};$('iskip').onclick=endIntro;$('help').onclick=openIntro;
 $('intro').onkeydown=e=>{if(e.key==='Escape')endIntro();if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('inext')&&$('iskip').style.visibility!=='hidden'?$('iskip'):$('inext')).focus()}};
 // Avisos cada mañana. En iPhone solo existen con el juego instalado en la pantalla.
 const AVISOS='BBTPFVqt6BOiHKe4fpWimO_gMGL3dsoIkDu9p932PYGtNJfmkdsoJ5TeG4x2DF0g9-NxojNmJuc_FoIvEuehAdk',PUEDE='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
@@ -275,13 +275,14 @@ const apunta=async x=>{const c=await caches.open('porra-avisos'),v=await c.match
 function pintaAvisos(){$('avi').hidden=!PUEDE||!MOVIL||avisos||Notification.permission==='denied';$('avi').textContent=X('Avísame cada mañana','Remind me every morning');$('avino').hidden=!avisos;$('avino').textContent=X('Quitar los avisos','Turn off reminders')}
 async function miraAvisos(){pintaAvisos();if(!PUEDE||Notification.permission!=='granted'||!k)return;
  try{const r=await navigator.serviceWorker.getRegistration('./'),s=r&&await r.pushManager.getSubscription();if(!s||ls.get('porra-avisos-'+k)!==s.endpoint)return;avisos=true;destino=s.endpoint;r.update().catch(()=>{});await apunta({});pintaAvisos()}catch(e){}}
+const limite=(p,s)=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(Error('tarda')),s*1000))]);
 async function activar(){const kk=k,b=$('avi');b.classList.add('busy');$('avip').textContent='';
- try{const p=await Notification.requestPermission();if(p!=='granted')throw Error(X('Para recibirlos, tienes que darle permiso.','You need to allow notifications to get them.'));
-  await navigator.serviceWorker.register('sw.js');const r=await navigator.serviceWorker.ready;
-  const s=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(AVISOS)});
-  await apunta({activado:Date.now()});if(await rpc('porra_avisar',{destino:s.endpoint,activo:true})!==true)throw Error(X('No se han podido activar. Inténtalo otra vez.','Couldn’t turn them on. Please try again.'));
+ try{const p=await limite(Notification.requestPermission(),60);if(p!=='granted')throw Error(X('Para recibirlos, tienes que darle permiso.','You need to allow notifications to get them.'));
+  $('avip').textContent=X('Activando los avisos… Puedes seguir jugando.','Turning reminders on… You can keep playing.');await limite(navigator.serviceWorker.register('sw.js'),15);const r=await limite(navigator.serviceWorker.ready,15);
+  const s=await limite(r.pushManager.getSubscription(),8)||await limite(r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(AVISOS)}),25);
+  await limite(apunta({activado:Date.now()}),5).catch(()=>{});if(await rpc('porra_avisar',{destino:s.endpoint,activo:true})!==true)throw Error(X('No se han podido activar. Inténtalo otra vez.','Couldn’t turn them on. Please try again.'));
   ls.set('porra-avisos-'+kk,s.endpoint);destino=s.endpoint;avisos=true;$('avip').textContent=X('¡Listo! En unos segundos te llegará uno de prueba.','Done! You’ll get a test one in a few seconds.')}
- catch(e){$('avip').textContent=/^[A-ZÁÉÍÓÚÑ].*\.$/.test(e.message)&&e.name==='Error'?e.message:X('No se han podido activar en este móvil.','Couldn’t turn them on on this phone.')}
+ catch(e){$('avip').textContent=/^[A-ZÁÉÍÓÚÑ].*\.$/.test(e.message)&&e.name==='Error'?e.message:X('No se han podido activar los avisos en este móvil. El juego funciona igual.','Couldn’t turn on reminders on this phone. The game still works as normal.')}
  finally{b.classList.remove('busy');pintaAvisos()}}
 $('avi').onclick=activar;
 $('avino').onclick=async()=>{const e=destino;try{await rpc('porra_avisar',{destino:e,activo:false});const r=await navigator.serviceWorker.getRegistration('./'),s=r&&await r.pushManager.getSubscription();if(s)await s.unsubscribe();ls.set('porra-avisos-'+k,'');avisos=false;$('avip').textContent=X('Avisos quitados.','Reminders are off.')}catch(x){$('avip').textContent=X('No se han podido quitar. Inténtalo otra vez.','Couldn’t turn them off. Please try again.')}pintaAvisos()};
