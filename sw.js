@@ -9,7 +9,7 @@ self.addEventListener('push',e=>e.waitUntil((async()=>{
  const l=d.idioma==='en'?'en':'es',dia=Math.floor(Date.now()/864e5);
  const domingo=new Intl.DateTimeFormat('en',{timeZone:'Europe/Madrid',weekday:'short'}).format(new Date())==='Sun';
  const texto=Date.now()-(d.activado||0)<18e4?LISTO[l]:domingo?DOM[l]:T[l][dia%T[l].length];
- await self.registration.showNotification('¡A la porra!',{body:texto,icon:'icono-amarillo.png',tag:'porra',renotify:true,lang:l})})()));
+ await self.registration.showNotification('¡A la porra!',{body:texto,icon:'icono-sobre.png',tag:'porra',renotify:true,lang:l})})()));
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{
  for(const c of await self.clients.matchAll({type:'window',includeUncontrolled:true}))if(c.url.startsWith(self.registration.scope)&&'focus'in c)return c.focus();
  return self.clients.openWindow(self.registration.scope)})())});

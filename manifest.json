@@ -2,7 +2,7 @@
   "id": "/a-la-porra/",
   "name": "¡A la porra!",
   "short_name": "A la porra",
-  "description": "Una pregunta tonta al día. El domingo se destapa todo.",
+  "description": "Una pregunta tonta al día. Respuestas secretas, y a votar la más graciosa.",
   "start_url": "/a-la-porra/",
   "scope": "/a-la-porra/",
   "display": "standalone",
@@ -10,13 +10,13 @@
   "theme_color": "#ffc23d",
   "icons": [
     {
-      "src": "icono-amarillo.png",
+      "src": "icono-sobre.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icono-amarillo.png",
+      "src": "icono-sobre.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
