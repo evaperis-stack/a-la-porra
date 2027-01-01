@@ -86,7 +86,7 @@ h2:focus,h2:focus-visible{outline:none}@media(max-height:480px){#show{gap:4px;pa
 #un{padding-top:12px}#vote,#hoy{position:sticky;bottom:12px;z-index:2;box-shadow:0 0 0 6px var(--bg)}
 #fin{padding-bottom:28px}#fin .card{margin-bottom:14px}#fcab{text-align:center;padding:20px 18px}#fcab h2{font-size:clamp(33px,9vw,44px);margin:0 0 6px}#fcab p{font-size:20px}#fcab .big{margin-top:16px}#fcab .mine{margin-top:16px;font-size:21px;text-align:left}#fcab .mine small{display:block;font-size:15px;font-weight:700;margin-bottom:2px}
 #frisa{overflow:hidden}#frisa .cara{width:112px;height:92px}#frisa h3{font-size:29px;margin:2px 0 8px}#frisa q{display:block;clear:both;font-size:22px;font-weight:800;line-height:1.3;overflow-wrap:anywhere;quotes:"«" "»"}#frisa small{display:block;font-size:16px;margin-top:6px}
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dos .big{font-size:21px;padding:8px}#fin #who{padding:24px 0 6px}#fin #avi{margin-top:0}
+#manana{padding-bottom:28px}#manana .card{margin-bottom:14px}#mq{font-size:clamp(27px,7.4vw,38px)}#men{font-size:18px;border-top:2px solid var(--bg);padding-top:10px}#men small,#mde{display:block;font-size:15px}#manana .dos,#mform{margin-top:10px}#mest{margin:0 0 12px;font-size:19px}#man{background:var(--gold);color:#35140c;font-size:22px;min-height:56px;margin-bottom:14px}.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dos .big{font-size:21px;padding:8px}#fin #who{padding:24px 0 6px}#fin #avi{margin-top:0}
 </style>
 <section id="reveal" hidden><div class="cara" id="rcara" aria-hidden="true"></div><p id="rday"></p><h2 id="rq" tabindex="-1"></h2><div id="rqt"></div><p id="how"></p>
 <div id="cards"></div>
@@ -101,12 +101,18 @@ h2:focus,h2:focus-visible{outline:none}@media(max-height:480px){#show{gap:4px;pa
 #crown,#prizes{margin-top:18px}#crown h3,#prizes h3{font-size:25px;margin-bottom:8px}#crown textarea{min-height:84px}#prizes dl{margin:0}#prizes dt{font-size:16px}#prizes dd{margin:0 0 14px;font-size:21px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
 </style>
 <section id="fin" hidden><div class="card" id="fcab"><h2 id="ft" tabindex="-1"></h2><p id="fp"></p><div id="fmia" class="mine" hidden></div><button class="txt" id="fedit" hidden></button><button class="big" id="fsig" hidden></button><button class="big" id="fcor" hidden></button></div>
+<button class="big" id="man" hidden></button>
 <div class="card" id="frisa" hidden></div>
 <div class="dos" id="fdos"><button class="big" id="fpod"></button><button class="big" id="fres"></button></div>
 <div id="who"><h3 id="count"></h3><ul class="chips" id="yes"></ul><div id="left"><h3 id="falt">Faltan</h3><ul class="chips" id="no"></ul></div><h3 id="fvt"></h3><ul class="chips" id="fvn"></ul></div>
 <button class="big inst" id="pinst" hidden></button><button class="big" id="avi" hidden></button><p id="avip" role="status"></p>
 <div id="un2"><button class="txt" id="help"></button> <button class="txt" id="avino" hidden></button></div>
 </section>
+<section id="manana" hidden><div class="cara" aria-hidden="true"><svg viewBox="0 0 10 10"></svg></div><h2 id="mtit" tabindex="-1" style="font-size:clamp(29px,7.5vw,40px);margin:6px 0 10px"></h2><p id="mdia" style="margin-bottom:14px"></p>
+<div class="card"><p id="mde"></p><h2 id="mq"></h2><p id="men"></p></div><p id="mest" role="status"></p>
+<button class="big" id="msi"></button><div class="dos"><button class="big" id="motra"></button><button class="big" id="mescr"></button></div>
+<div id="mform" hidden><label for="mtxt" id="mlab"></label><textarea id="mtxt" maxlength="140"></textarea><button class="big" id="mguar"></button></div>
+<button class="txt" id="matras" hidden></button><p id="mquedan" style="margin-top:14px;font-size:16px"></p></section>
 <section id="rank" hidden><div class="cara"><svg  viewBox="0 0 771 536" aria-hidden="true"><use href="#d-ganador"/></svg></div><h2 id="rkt" tabindex="-1">El podio</h2><p id="left7"></p>
 <div id="tabs" role="group" aria-label="Qué ranking ver"></div><div id="pod"></div><p id="me"></p>
 <div id="crown"><h3 id="cwho"></h3><p id="ctxt"></p><div id="cform"><label for="nq" id="lnq">Tu pregunta para la semana que viene</label><textarea id="nq" maxlength="140"></textarea><button class="big" id="nsend">Guardar mi pregunta</button><p id="nerr" role="status"></p></div></div>
@@ -161,12 +167,12 @@ async function rpc(f,a){
  try{r=await fetch(SUPABASE_URL.trim().replace(/\/+$/,'')+'/rest/v1/rpc/'+f,{method:'POST',cache:'no-store',signal:c.signal,headers:{'Content-Type':'application/json',apikey:SUPABASE_CLAVE.trim(),...(SUPABASE_CLAVE.trim().startsWith('ey')?{Authorization:'Bearer '+SUPABASE_CLAVE.trim()}:{})},body:JSON.stringify({k,...a})});j=await r.json()}
  catch(e){throw Error(X('No hay conexión. Inténtalo otra vez.','No connection. Please try again.'))}finally{clearTimeout(t)}
  if(!r.ok)throw Error(j&&j.code==='P0001'?X(j.message,ERR[j.message]||'Something went wrong.'):X('Algo ha fallado. Inténtalo otra vez.','Something went wrong. Please try again.'));return j}
-function msg(a,b,again){fijos();$('msg').hidden=false;$('pasos').hidden=true;for(const x of['play','reveal','rank','fin'])$(x).hidden=true;document.querySelector('header').classList.remove('mini');$('mt').textContent=a;$('mp').textContent=b;$('retry').hidden=!again}
+function msg(a,b,again){fijos();$('msg').hidden=false;$('pasos').hidden=true;for(const x of['play','reveal','rank','fin','manana'])$(x).hidden=true;document.querySelector('header').classList.remove('mini');$('mt').textContent=a;$('mp').textContent=b;$('retry').hidden=!again}
 function take(j){if(j.error){S=null;msg(X('Este enlace no funciona','This link doesn’t work'),X('Pide a Eva que te mande otra vez tu enlace.','Ask Eva to send you your link again.'),false);return false}S=j;const n=j.idioma==='en'?'en':'es';if(n!==lang){lang=n;fijos()}ls.set('porra-lang',lang);return true}
 async function refresh(quiet){
  if(!SUPABASE_URL||!SUPABASE_CLAVE)return msg('Falta conectar el juego','Hay que poner los dos datos de Supabase en este archivo.',false);
  if(!k)return msg(X('Entra con tu enlace','Open your own link'),X('Abre el enlace que te mandaron por WhatsApp. Cada uno tiene el suyo.','Use the link you were sent on WhatsApp. Everyone has their own.'),false);
- const n=++seq;try{const j=await rpc('porra_ver');if(n!==seq||busy)return;const old=JSON.stringify(S);if(take(j)){const esc=document.activeElement===$('a')&&$('a').value;if(S.dias.length&&diaVisto!==S.hoy&&!esc){diaVisto=S.hoy;u.view=toca();u.day=null;u.hist=false;if(u.view==='reveal')u.r=firstLeft()}if(!quiet||old!==JSON.stringify(j)){if(!showing)draw()}maybeIntro();maybeShow();if(!quiet)miraAvisos()}}catch(e){if(!S)msg(X('No hemos podido entrar','We couldn’t get in'),e.message,true)}}
+ const n=++seq;try{const j=await rpc('porra_ver');if(n!==seq||busy)return;const old=JSON.stringify(S);if(take(j)){const esc=document.activeElement===$('a')&&$('a').value;if(S.dias.length&&diaVisto!==S.hoy&&!esc){diaVisto=S.hoy;u.view=toca();u.day=null;u.hist=false;if(u.view==='reveal')u.r=firstLeft()}if(S.jefa&&S.noche&&!S.aprobada&&nocheVista!==S.hoy&&!esc&&paso<0&&!showing&&!carta){nocheVista=S.hoy;abreManana.pend=true}if(!quiet||old!==JSON.stringify(j)){if(!showing)draw()}if(abreManana.pend){abreManana.pend=false;abreManana()}maybeIntro();maybeShow();if(!quiet)miraAvisos()}}catch(e){if(!S)msg(X('No hemos podido entrar','We couldn’t get in'),e.message,true)}}
 async function send(f,a,err,btn){if(busy)return false;busy=true;seq++;btn.classList.add('busy');err.textContent='';try{return take(await rpc(f,a))}catch(e){err.textContent=e.message;return false}finally{busy=false;btn.classList.remove('busy')}}
 const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+X(' y ',' and ')+a.at(-1);
 const V=()=>S.votacion,ayer=()=>V()?.items.find(i=>i.abierta),left=()=>{const i=ayer();return i&&!i.votado&&i.cartas.some(c=>!c.mia)?1:0};
@@ -184,15 +190,33 @@ function drawFin(){
  $('fsig').hidden=listo;$('fsig').textContent=l?X('Ir a votar','Go and vote'):X('Ir a contestar','Go and answer');
  $('fcor').hidden=!(C?.gano&&!C.mipregunta);
  $('frisa').hidden=!R;if(R){const c=el('div','','cara');c.innerHTML=dib('descojonado');$('frisa').replaceChildren(c,el('p',X(`La risa del ${DS.es[wd(R.dia)].toLowerCase()}`,`${DS.en[wd(R.dia)]}’s funniest`)),el('h3',lista(R.c.map(c=>c.nombre))),...R.c.map(c=>el('q',c.original?c.texto:legible(c))),el('small',R.p+' · '+pl(R.n,X('voto','vote'),X('votos','votes'))))}
+ $('man').hidden=!S.jefa;$('man').textContent=S.aprobada?'✓ La pregunta de mañana':'Mira la pregunta de mañana';
  $('fdos').hidden=!V();$('fres').disabled=!V()?.items.length;
  const no=S.nombres.filter(x=>!deHoy().hechos.includes(x));$('count').textContent=no.length?X(`Han contestado ${S.nombres.length-no.length} de ${S.nombres.length}`,`${S.nombres.length-no.length} of ${S.nombres.length} have answered`):X('Han contestado todos','Everyone has answered');
  $('no').replaceChildren(...no.map(x=>el('li',x)));$('left').hidden=!no.length;$('fvt').hidden=$('fvn').hidden=!fv.length;$('fvt').textContent=X('Faltan por votar','Still to vote');$('fvn').replaceChildren(...fv.map(x=>el('li',x)))}
+// La pregunta de mañana: solo la ve y la decide Eva. Si no la mira, sale la propuesta
+let M=null,atras=[],escribe=false,nocheVista=null,espera=0;
+function drawManana(){
+ const ok=M?.aprobada;$('manana').querySelector('.cara').innerHTML=dib(ok?'ganador':'pregunta');$('mtit').textContent='La pregunta de mañana';
+ $('mdia').textContent=M?`Sale el ${DS.es[wd(M.dia)].toLowerCase()} a las 9:00. Solo la ves tú.`:'Buscándola…';$('mq').textContent=M?.pregunta||'…';
+ $('mde').textContent=M?.de?`La ha elegido ${M.de}, que ganó la corona`:M?.especial?'Especial del día':'';$('mde').hidden=!$('mde').textContent;
+ $('men').replaceChildren(...(M?[el('small','Michelle y Russell la verán así'),M.ingles||'Traduciéndose…']:[]));
+ $('mest').textContent=ok?'¡Aprobada! No tienes que hacer nada más.':'';$('msi').textContent=ok?'Listo':'Me gusta';$('motra').textContent='Otra';$('mescr').textContent='Escribir la mía';$('mescr').setAttribute('aria-expanded',escribe);
+ $('mform').hidden=!escribe;$('mlab').textContent='Tu pregunta';$('mguar').textContent='Poner la mía';$('matras').hidden=!atras.length;$('matras').textContent='Volver a la anterior';
+ $('mquedan').textContent=M?`Quedan ${M.quedan} preguntas sin usar. Las que descartes no vuelven a salir.`:''}
+async function manana(hacer,texto){
+ if(busy)return false;busy=true;seq++;$('manana').classList.add('busy');let ok=false;
+ try{const j=await rpc('porra_manana',{dia:hacer==='ver'?null:M?.dia||null,hacer,texto:texto||null});if(j.error)throw Error('Esto solo lo puede ver Eva.');M=j;S.aprobada=j.aprobada;ok=true}
+ catch(e){if(M||hacer!=='ver')queueMicrotask(()=>{$('mest').textContent=e.message});else $('mdia').textContent=e.message}
+ finally{busy=false;$('manana').classList.remove('busy')}
+ if(u.view==='manana')draw();clearTimeout(espera);if(ok&&!M.ingles&&u.view==='manana'&&!document.hidden)espera=setTimeout(()=>{if(u.view==='manana')manana('ver')},6000);return ok}
+function abreManana(){u.view='manana';u.hist=false;atras=[];escribe=false;top('mtit');manana('ver')}
 const dq=d=>X(`La pregunta del ${DS.es[wd(d)].toLowerCase()}`,`${DS.en[wd(d)]}’s question`);
 function draw(){
  if(!S.dias.length){const d=DS[lang][wd(S.inicio)];return msg(X(`¡Empezamos el ${d.toLowerCase()}!`,`We start on ${d}!`),X(`Juegas como ${S.yo}. Ese día saldrá la primera pregunta. Vuelve a entrar con este mismo enlace.`,`You’re playing as ${S.yo}. The first question comes out that day. Come back with this same link.`),false)}
  $('msg').hidden=true;if((u.view==='reveal'||u.view==='rank')&&!V())u.view='play';
- for(const x of['play','reveal','rank','fin'])$(x).hidden=u.view!==x;document.querySelector('header').classList.toggle('mini',u.view==='reveal'||u.view==='rank');
- if(u.view==='play')drawPlay();if(u.view==='reveal')drawVote();if(u.view==='rank')drawRank();if(u.view==='fin')drawFin();drawPasos();keep()}
+ for(const x of['play','reveal','rank','fin','manana'])$(x).hidden=u.view!==x;document.querySelector('header').classList.toggle('mini',u.view==='reveal'||u.view==='rank'||u.view==='manana');
+ if(u.view==='play')drawPlay();if(u.view==='reveal')drawVote();if(u.view==='rank')drawRank();if(u.view==='fin')drawFin();if(u.view==='manana')drawManana();drawPasos();keep()}
 function drawPlay(){
  const days=S.dias;if(!days.some(x=>x.dia===u.day))u.day=days.at(-1).dia;const q=days.find(x=>x.dia===u.day),d=u.day;
  $('hi').textContent=X(`Juegas como ${S.yo}`,`Playing as ${S.yo}. “A la porra” is Spanish for “to heck with it”.`);
@@ -230,6 +254,12 @@ $('a').oninput=e=>{u.draft[u.day]=e.target.value;keep()};
 $('send').onclick=async()=>{const x=$('a').value.trim(),d=u.day;if(!x){$('err').textContent=X('Escribe algo, lo primero que se te ocurra.','Write something, the first thing that comes to mind.');$('a').focus();return}
  if(await send('porra_responder',{d,texto:x},$('err'),$('send'))){delete u.draft[d];u.editing=null;const t=toca();if(t==='reveal'){ir(t);return maybeShow()}ir(t);const h=document.querySelector('header');h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});h.classList.remove('kick');void h.offsetWidth;h.classList.add('kick');setTimeout(()=>{h.classList.remove('kick');maybeShow()},1700)}};
 $('edit').onclick=()=>{u.editing=u.day;draw();$('a').focus()};$('fedit').onclick=()=>{u.view='play';u.day=u.editing=deHoy().dia;draw();scrollTo(0,0);$('a').focus()};
+$('man').onclick=abreManana;
+$('msi').onclick=()=>{if(!M)return manana('ver');if(M.aprobada){ir(toca());return maybeShow()}manana('si')};
+$('motra').onclick=async()=>{const id=M?.id;if(id&&await manana('otra')){atras.push(id);draw()}};
+$('matras').onclick=async()=>{const id=atras.at(-1);if(id&&await manana('volver',String(id))){atras.pop();draw()}};
+$('mescr').onclick=()=>{escribe=!escribe;draw();if(escribe)$('mtxt').focus()};
+$('mguar').onclick=async()=>{const x=$('mtxt').value.trim();if(x.length<5){$('mest').textContent='Escribe una pregunta un poco más larga.';$('mtxt').focus();return}if(await manana('mia',x)){$('mtxt').value='';escribe=false;atras=[];draw();scrollTo(0,0)}};
 $('ojea').onclick=()=>ir('fin');$('fsig').onclick=()=>{ir(toca());maybeShow()};$('fpod').onclick=()=>rank();$('fcor').onclick=()=>{rank();u.tab=1;draw()};$('fres').onclick=()=>{u.view='reveal';u.hist=true;go(V().items.length-1)};
 // El destape: pantalla completa la primera vez que se entra cada mañana, a partir de las 9:00
 const visto=()=>'porra-destape-'+k+'-'+ayer().dia,firstLeft=()=>{const n=V().items.findIndex(i=>i.abierta);return n<0?V().items.length-1:n};
@@ -296,7 +326,7 @@ $('again').onclick=()=>{if(!ayer())return;openShow()};
 let carta=null;
 const risa=()=>{const d=V()?.items.find(i=>i.dia===plus(S.hoy,-2)&&i.visto),m=d?Math.max(...d.cartas.map(c=>c.votos)):0;return m?{dia:d.dia,p:d.pregunta,n:m,c:d.cartas.filter(c=>c.votos===m)}:null};
 function maybeShow(){
- if(!S||showing||carta||paso>=0||u.view==='rank'||u.hist||(document.activeElement===$('a')&&$('a').value))return;
+ if(!S||showing||carta||paso>=0||u.view==='rank'||u.view==='manana'||u.hist||(document.activeElement===$('a')&&$('a').value))return;
  if(u.view==='fin'&&tocaPedir())return openAviso();if(!V())return;const C=V().corona;
  if(C?.podio.length&&!cartas.has('porra-corona-'+k+C.semana)&&!ls.get('porra-corona-'+k+C.semana)){const w=C.podio[0];return openCarta('porra-corona-'+k+C.semana,X('La corona de la semana es de…','This week’s crown goes to…'),lista(w.quien),X(`¡Con ${pl(w.n,'punto','puntos')}!`,`With ${pl(w.n,'point','points')}!`)+(C.gano?X('\nTe toca elegir una pregunta: está en el podio, en «Corona».','\nYou get to choose a question: see “Crown” on the podium.'):''))}
  if(left()&&!cartas.has(visto())&&!ls.get(visto()))openShow()}
@@ -315,7 +345,7 @@ $('vote').onclick=async()=>{const it=V().items[u.r],p=u.vote[it.dia];if(!it.cart
 $('nq').oninput=e=>{u.nq=e.target.value};
 $('nsend').onclick=async()=>{const x=$('nq').value.trim();if(x.length<5){$('nerr').textContent=X('Escribe una pregunta un poco más larga.','Write a slightly longer question.');return}if(await send('porra_preguntar',{texto:x},$('nerr'),$('nsend'))){u.nq=null;draw();$('nerr').textContent=X('Guardada.','Saved.')}};
 $('rback').onclick=()=>{if(!V().items.length)return ir(toca());u.view='reveal';u.hist=true;go(V().items.length-1)};$('back').onclick=$('home').onclick=()=>ir('fin');$('hoy').onclick=()=>{ir(toca());maybeShow()};$('retry').onclick=()=>refresh();
-addEventListener('hashchange',()=>{k=llave();S=null;diaVisto=null;avisos=false;showing=false;$('show').hidden=true;paso=-1;carta=null;$('intro').hidden=true;document.body.style.overflow='';u={view:'play',day:null,r:0,vote:{},tab:0,editing:null,draft:{},nq:null};load();refresh()});
+addEventListener('hashchange',()=>{k=llave();S=null;M=null;nocheVista=null;diaVisto=null;avisos=false;showing=false;$('show').hidden=true;paso=-1;carta=null;$('intro').hidden=true;document.body.style.overflow='';u={view:'play',day:null,r:0,vote:{},tab:0,editing:null,draft:{},nq:null};load();refresh()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy){if(S&&u.view==='play'&&!u.editing&&document.activeElement!==$('a'))u.day=null;refresh()}});
 setInterval(()=>{if(!document.hidden&&!busy&&document.activeElement?.tagName!=='SELECT')refresh(true)},60000);
 refresh();

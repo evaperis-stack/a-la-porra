@@ -8,7 +8,9 @@ self.addEventListener('push',e=>e.waitUntil((async()=>{
  let d={};try{d=await(await(await caches.open('porra-avisos')).match('datos')).json()}catch(x){}
  const l=d.idioma==='en'?'en':'es',dia=Math.floor(Date.now()/864e5);
  const domingo=new Intl.DateTimeFormat('en',{timeZone:'Europe/Madrid',weekday:'short'}).format(new Date())==='Sun';
- const texto=Date.now()-(d.activado||0)<18e4?LISTO[l]:domingo?DOM[l]:T[l][dia%T[l].length];
+ // El aviso de la noche solo le llega a Eva
+ const hora=+new Intl.DateTimeFormat('en',{timeZone:'Europe/Madrid',hour:'numeric',hourCycle:'h23'}).format(new Date()),noche=hora>=20||hora<8;
+ const texto=Date.now()-(d.activado||0)<18e4?LISTO[l]:noche?'Mira la pregunta de mañana, a ver si te gusta 👀':domingo?DOM[l]:T[l][dia%T[l].length];
  await self.registration.showNotification('¡A la porra!',{body:texto,icon:'icono-sobre.png',tag:'porra',renotify:true,lang:l})})()));
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{
  for(const c of await self.clients.matchAll({type:'window',includeUncontrolled:true}))if(c.url.startsWith(self.registration.scope)&&'focus'in c)return c.focus();
